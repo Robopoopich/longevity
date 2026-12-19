@@ -6,11 +6,13 @@ import argparse
 import html
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 import markdown
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'vault' / 'Longevity'
+REPOSITORY = 'https://github.com/Robopoopich/longevity'
 
 CSS = r'''
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -135,8 +137,9 @@ def main():
         destination = out / urls[rel]
         destination.parent.mkdir(parents=True, exist_ok=True)
         css_href = Path(__import__('os').path.relpath(out / 'assets/site.css', destination.parent)).as_posix()
+        source_url = f'{REPOSITORY}/blob/main/{quote((SOURCE / rel).relative_to(ROOT).as_posix())}'
         page_kind = 'dashboard' if rel == Path('00 Dashboard/Aging Dashboard.md') else 'note'
-        page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title_for(rel, raw))} · Longevity Knowledge Base</title><link rel="stylesheet" href="{css_href}"></head><body class="{page_kind}"><div class="shell"><aside>{navigation(rel)}</aside><main><div class="meta">Longevity Knowledge Base · evidence-aware research notes</div>{content}<footer>Source of truth: Obsidian vault · Generated static view for GitHub Pages</footer></main></div></body></html>'''
+        page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title_for(rel, raw))} · Longevity Knowledge Base</title><link rel="stylesheet" href="{css_href}"></head><body class="{page_kind}"><div class="shell"><aside>{navigation(rel)}</aside><main><div class="meta">Longevity Knowledge Base · evidence-aware research notes</div>{content}<footer><a href="{source_url}">Исходник заметки на GitHub</a></footer></main></div></body></html>'''
         destination.write_text(page, encoding='utf-8')
 
     dashboard = Path('00 Dashboard/Aging Dashboard.md')
@@ -144,7 +147,7 @@ def main():
     cards = []
     for rel in [Path('03 Interventions/Exercise.md'), Path('03 Interventions/Sleep.md'), Path('03 Interventions/Caloric Restriction.md'), Path('03 Interventions/Omega-3 and Vitamin D.md'), Path('03 Interventions/Senolytics.md'), Path('03 Interventions/Partial Reprogramming Therapies.md')]:
         cards.append(f'<a class="card" href="{urls[rel]}"><strong>{html.escape(title_for(rel, texts[rel]))}</strong><small>{"Practical now" if "Exercise" in rel.name or "Sleep" in rel.name else "Evidence note"}</small></a>')
-    index = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Longevity Knowledge Base</title><link rel="stylesheet" href="assets/site.css"></head><body><main><section class="hero"><div class="meta">PUBLIC RESEARCH DASHBOARD</div><h1>Longevity Knowledge Base</h1><p>Структурированная база по биологии старения, интервенциям и уровню доказательности. Доказанные human effects, promising preclinical directions и speculative upside отмечены отдельно.</p></section><div class="notice"><strong>Как читать:</strong> смотрите отдельно на biomarkers, function, morbidity и mortality/lifespan. Ранние мышиные данные не равны доказанному эффекту у людей.</div><h2>Открыть дашборд</h2><div class="card-grid"><a class="card" href="{dashboard_link}"><strong>Aging Dashboard</strong><small>Главная таблица факторов, интервенций и доказательности</small></a><a class="card" href="{urls[Path('00 Dashboard/Executive Summary.md')]}"><strong>Executive Summary</strong><small>Ключевые выводы в коротком виде</small></a><a class="card" href="{urls[Path('05 Evidence/Human Clinical Evidence.md')]}"><strong>Human Clinical Evidence</strong><small>Проверенные данные у людей</small></a></div><h2>Key intervention notes</h2><div class="card-grid">{''.join(cards)}</div><footer>Generated from the Longevity Obsidian vault. Static, no trackers, no cookies.</footer></main></body></html>'''
+    index = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Longevity Knowledge Base</title><link rel="stylesheet" href="assets/site.css"></head><body><main><section class="hero"><div class="meta">PUBLIC RESEARCH DASHBOARD</div><h1>Longevity Knowledge Base</h1><p>Структурированная база по биологии старения, интервенциям и уровню доказательности. Доказанные human effects, promising preclinical directions и speculative upside отмечены отдельно.</p></section><div class="notice"><strong>Как читать:</strong> смотрите отдельно на biomarkers, function, morbidity и mortality/lifespan. Ранние мышиные данные не равны доказанному эффекту у людей.</div><h2>Открыть дашборд</h2><div class="card-grid"><a class="card" href="{dashboard_link}"><strong>Aging Dashboard</strong><small>Главная таблица факторов, интервенций и доказательности</small></a><a class="card" href="{urls[Path('00 Dashboard/Executive Summary.md')]}"><strong>Executive Summary</strong><small>Ключевые выводы в коротком виде</small></a><a class="card" href="{urls[Path('05 Evidence/Human Clinical Evidence.md')]}"><strong>Human Clinical Evidence</strong><small>Проверенные данные у людей</small></a></div><h2>Key intervention notes</h2><div class="card-grid">{''.join(cards)}</div><footer><a href="{REPOSITORY}">База знаний на GitHub</a></footer></main></body></html>'''
     (out / 'index.html').write_text(index, encoding='utf-8')
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets/site.css').write_text(CSS, encoding='utf-8')
