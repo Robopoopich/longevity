@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aging Dashboard · Longevity</title>
+<link rel="alternate" hreflang="ru" href="../../00-dashboard/aging-dashboard.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body class="dashboard">
+<header><a class="brand" href="../index.html">Longevity</a><div class="links"><a href="../home.html">All topics</a><a href="../review.html">Research review</a><a href="../library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../../00-dashboard/aging-dashboard.html">Русский</a></header>
+<div class="shell"><aside><nav><h2>Dashboard</h2><a class="active" aria-current="page" href="aging-dashboard.html">Aging Dashboard</a><a href="decision-summary-priorities-expected-effects-and-readiness.html">Decision Summary — Priorities, Expected Effects, and Readiness</a><a href="executive-summary.html">Executive Summary</a><a href="radical-repair-matrix.html">Radical Repair Matrix</a><h2>Concepts</h2><a href="../01-concepts/causal-damage-registry.html">Causal Damage Registry</a><a href="../01-concepts/hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a><a href="../01-concepts/healthspan-vs-lifespan.html">Healthspan vs Lifespan</a><a href="../01-concepts/how-to-read-longevity-evidence.html">How to Read Longevity Evidence</a><h2>Mechanisms</h2><a href="../02-mechanisms/brain-aging-circuit-integrity-and-repair.html">Brain Aging, Circuit Integrity, and Repair</a><a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">Cancer, Somatic Mosaicism, and Rejuvenation</a><a href="../02-mechanisms/cellular-senescence-and-sasp.html">Cellular Senescence and SASP</a><a href="../02-mechanisms/dna-methylation-and-epigenetic-drift.html">DNA Methylation and Epigenetic Drift</a><a href="../02-mechanisms/fibrosis-ecm-and-mechanical-aging.html">Fibrosis, Extracellular Matrix, and Mechanical Aging</a><a href="../02-mechanisms/immune-aging-and-cancer-surveillance.html">Immune Aging and Cancer Surveillance</a><a href="../02-mechanisms/inflammaging.html">Inflammaging</a><a href="../02-mechanisms/loss-of-cellular-identity.html">Loss of Cellular Identity</a><a href="../02-mechanisms/mitochondrial-quality-control-and-heteroplasmy.html">Mitochondrial Quality Control and Heteroplasmy</a><a href="../02-mechanisms/partial-reprogramming.html">Partial Reprogramming</a><a href="../02-mechanisms/proteostasis-autophagy-and-aggregate-damage.html">Proteostasis, Autophagy, and Aggregate Damage</a><a href="../02-mechanisms/somatic-mutations-and-clonal-hematopoiesis.html">Somatic Mutations and Clonal Hematopoiesis</a><a href="../02-mechanisms/stem-cell-exhaustion.html">Stem Cell Exhaustion</a><a href="../02-mechanisms/vascular-aging-perfusion-and-organ-reserve.html">Vascular Aging, Perfusion, and Organ Reserve</a><h2>Interventions</h2><a href="../03-interventions/caloric-restriction.html">Caloric Restriction</a><a href="../03-interventions/exercise.html">Exercise</a><a href="../03-interventions/omega-3-and-vitamin-d.html">Omega-3 and Vitamin D</a><a href="../03-interventions/partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a><a href="../03-interventions/rejuvenation-safety-architecture.html">Rejuvenation Safety Architecture</a><a href="../03-interventions/senolytics.html">Senolytics</a><a href="../03-interventions/senomorphics.html">Senomorphics</a><a href="../03-interventions/sleep.html">Sleep</a><h2>Species Comparisons</h2><a href="../04-species-comparisons/bats.html">Bats</a><a href="../04-species-comparisons/greenland-shark.html">Greenland Shark</a><a href="../04-species-comparisons/humans.html">Humans</a><a href="../04-species-comparisons/hydra-and-low-senescence-models.html">Hydra and Low-Senescence Models</a><a href="../04-species-comparisons/mice.html">Mice</a><a href="../04-species-comparisons/naked-mole-rat.html">Naked Mole Rat</a><h2>Evidence</h2><a href="../05-evidence/animal-lifespan-evidence.html">Animal Lifespan Evidence</a><a href="../05-evidence/claims-needing-verification.html">Claims Needing Verification</a><a href="../05-evidence/claims-from-deepseek-dialog.html">Claims from DeepSeek Dialog</a><a href="../05-evidence/human-clinical-evidence.html">Human Clinical Evidence</a><a href="../05-evidence/killer-experiments-for-radical-rejuvenation.html">Killer Experiments for Radical Rejuvenation</a><a href="../05-evidence/partial-reprogramming-evidence-translation-and-gates.html">Partial Reprogramming — Evidence, Translation, and Gates</a><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a><a href="../05-evidence/radical-longevity-translation-landscape.html">Radical Longevity Translation Landscape</a><h2>Practical Use</h2><a href="../06-practical-use/personal-health-data-system.html">Personal Health Data System</a><a href="../06-practical-use/what-seems-actionable-now.html">What Seems Actionable Now</a><h2>Meta</h2><a href="../99-meta/next-research-pass-personal-health-and-decision-infrastructure.html">Next Research Pass — Personal Health and Decision Infrastructure</a><a href="../99-meta/next-research-program-maximal-lifespan.html">Next Research Program — Maximal Lifespan</a><a href="../99-meta/research-backlog.html">Research Backlog</a><h2>Start here</h2><a href="../home.html">Longevity Knowledge Base</a></nav></aside>
+<main><h1 id="aging-dashboard">Aging Dashboard</h1>
+<p>This dashboard is best seen as <strong>one main markdown page</strong> in Obsidian:
+- at the top are brief conclusions.
+- in the middle are summary tables,
+- at the bottom - transitions to detail,
+- related notes and a local graph on the side.</p>
+<h2 id="_1">How to read scales</h2>
+<ul>
+<li><strong>Importance</strong>How likely is the factor causally important?</li>
+<li><strong>Tractability</strong>How realistic it is to manage it today</li>
+<li><strong>Human evidence</strong>The power of data in humans</li>
+<li><strong>Preclinical support</strong>How much is the consistent signal in animal/mechanistic models?</li>
+<li><strong>Readiness</strong>: readiness for use</li>
+<li><strong>Current evidence-backed effect</strong>: Which is more or less confirmed today</li>
+<li><strong>Theoretical / preclinical upside</strong>Upper Potential Limits in Mechanistics, Mice, and Early Data</li>
+<li><strong>Potential lifespan influence (1–5)</strong>How strong is the approach? <em>could</em> affect human lifespan if the mechanism and safe delivery are confirmed. The score is <strong>not</strong> Evaluation of the probability of success.</li>
+</ul>
+<h3 id="unified-potential-scale">Unified potential scale</h3>
+<ul>
+<li><strong>1 — negligible / supportive:</strong> There is no plausible broad lifespan mechanism; local benefit is possible.</li>
+<li><strong>2 — modest risk modification:</strong> It can shift risk/healthspan, but does not look like a system longevity lever.</li>
+<li><strong>3 — material potential:</strong> There is strong animal biology or plausible multi-system effect; human magnitude is unknown.</li>
+<li><strong>4 — high potential:</strong> can significantly affect several causes of aging or important causes of death; translation has not yet been proven.</li>
+<li><strong>5 — theoretical radical ceiling:</strong> It&#x27;s a potential multi-tissue reset/repair. It&#x27;s the most speculative class today, not the promise of decades of life.</li>
+</ul>
+<p>Human evidence and Preclinical support scales: 1 = low, 5 = high.</p>
+<h2 id="executive-snapshot">Executive snapshot</h2>
+<ul>
+<li>Interventions assessed below have different levels of evidence and different indications: <a href="../03-interventions/exercise.html">Exercise</a>, <a href="../03-interventions/sleep.html">Sleep</a>, <a href="../03-interventions/caloric-restriction.html">Caloric Restriction</a>, <a href="../03-interventions/omega-3-and-vitamin-d.html">Omega-3 and Vitamin D</a>.</li>
+<li>The most scientifically exciting but uncertain directions: <a href="../02-mechanisms/partial-reprogramming.html">Partial Reprogramming</a>, <a href="../03-interventions/senolytics.html">Senolytics</a>, <a href="../03-interventions/partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a>.</li>
+<li>For radical-strategy, not only reset of the cellular state is central, but also <a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">clonal/cancer safety</a>, repair coverage, delivery and residual mortality; working map: <a href="radical-repair-matrix.html">Radical Repair Matrix</a>.</li>
+<li>Epigenetic drift looks important, but in the database it is considered as <strong>central mechanism</strong>It is not the only cause of ageing.</li>
+<li>For each claim, you need to distinguish between marker / mechanism / therapy target.</li>
+<li>This database keeps <strong>not only proved</strong>but <strong>promising preclinical / theoretical upside</strong> Provided that the signal level is clearly marked.</li>
+</ul>
+<h2 id="decision-summary">Decision summary – what to do, what to expect and where to direct resources</h2>
+<p><strong>Short conclusion:</strong>
+- <strong>For me now:</strong> Maximum expected practical effect <a href="../03-interventions/exercise.html">physical activity</a>, <a href="../03-interventions/sleep.html">sleep and treatment of violations</a> These are real healthspan/risk-reduction measures, not a promise to radically extend maximum lifespan.
+- <strong>It can be applied contextually:</strong> <a href="../03-interventions/caloric-restriction.html">moderate calorie restriction</a> - especially with excess fat mass or cardiometabolic risk, with muscle protection and without going into deficiency; omega-3 / vitamin D - only with a specific indication, deficiency or diet, and not as a universal longevity stack.
+- <strong>Do not normalize as a preventive self-use:</strong> rapamycin/mTOR-regimens, <a href="../03-interventions/senolytics.html">senolytics</a>plasma approaches, telomerase/gene therapy and <a href="../03-interventions/partial-reprogramming-therapies.html">partial reprogramming</a>. Neither drug availability nor a pilot study establishes a favourable risk–benefit balance in healthy people.
+- <strong>For research/investment:</strong> The largest theoretical upside is controllable partial reprogramming, but the most important investment is delivery, dose reversibility, cancer/clone surveillance and tissue specificity. Closer to the human signal being tested: mTOR modulation and selective senescence control.
+- <strong>The rational end strategy is probably a combination of:</strong> Reset/repair + selective clearance + immune/organ/vascular repair + cancer control, not a single supplement or magic pill.</p>
+<p>Detailed table of expected effects, practical readiness, research priorities and 12-month watchlist: <a href="decision-summary-priorities-expected-effects-and-readiness.html">Decision Summary — Priorities, Expected Effects, and Readiness</a>.</p>
+<p>The following order of research elaboration to the goal of maximum lifespan: <a href="../99-meta/next-research-program-maximal-lifespan.html">Next Research Program — Maximal Lifespan</a>.</p>
+<h2 id="radical-longevity-frontier">Radical Longevity Frontier – What Can Really Change the Upper Limit</h2>
+<blockquote>
+<p><strong>Important distinction:</strong> these estimates refer to theoretical potential. None of these approaches has demonstrated radical lifespan extension in humans.</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Animal signal</th>
+<th>Human translation</th>
+<th>Potential human upside</th>
+<th>Main reservation</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partial reprogramming</td>
+<td>OSKM: lifespan signal in progeroid mice; OSK: +109% <strong>remaining</strong> median lifespan in very old male mice</td>
+<td>First localized Phase 1 safety study</td>
+<td><strong>The effect on human lifespan is unknown</strong></td>
+<td>remaining lifespan ≠ full lifespan; delivery/cancer/identity risk</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Senolytics</td>
+<td>Causal genetic-clearance and drug signals in old mice</td>
+<td>Early disease-context human pilots</td>
+<td>Possibly material, but not credibly radical yet</td>
+<td>tissue specificity and long-term safety unknown</td>
+<td><a href="../03-interventions/senolytics.html">Senolytics</a></td>
+</tr>
+<tr>
+<td>Rapamycin / mTOR</td>
+<td>Replicated late-life mouse lifespan signal</td>
+<td>Existing drugs, no human longevity endpoint</td>
+<td>Plausible incremental-to-material; unknown</td>
+<td>clinical use ≠ lifespan proof</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Telomerase gene therapy</td>
+<td>Adult/old mouse longevity proof-of-principle</td>
+<td>No established systemic anti-aging clinical therapy</td>
+<td>Theoretical material/large in combinations; highly speculative</td>
+<td>cancer surveillance and delivery</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Caloric restriction</td>
+<td>Strong cross-animal biology</td>
+<td>Human biomarker/risk-factor evidence</td>
+<td>Likely non-radical; unquantified</td>
+<td>adherence and lean-mass trade-offs</td>
+<td><a href="../03-interventions/caloric-restriction.html">Caloric Restriction</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Complete map with sources and rules of interpretation: <a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a>For a deep test pass by partial reprogramming: <a href="../05-evidence/partial-reprogramming-evidence-translation-and-gates.html">Partial Reprogramming — Evidence, Translation, and Gates</a>.</p>
+<h2 id="core-aging-factors">Core aging factors</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Type</th>
+<th style="text-align: right;">Importance</th>
+<th style="text-align: right;">Tractability</th>
+<th style="text-align: right;">Human evidence</th>
+<th style="text-align: right;">Healthspan upside if influenced</th>
+<th style="text-align: right;">Lifespan upside</th>
+<th>Confidence</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNA methylation / epigenetic drift</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td>medium-low</td>
+<td><a href="../02-mechanisms/dna-methylation-and-epigenetic-drift.html">DNA Methylation and Epigenetic Drift</a></td>
+</tr>
+<tr>
+<td>Cellular senescence</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>medium-low</td>
+<td><a href="../02-mechanisms/cellular-senescence-and-sasp.html">Cellular Senescence and SASP</a></td>
+</tr>
+<tr>
+<td>Chronic inflammation / inflammaging</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td>medium</td>
+<td><a href="../02-mechanisms/inflammaging.html">Inflammaging</a></td>
+</tr>
+<tr>
+<td>Stem cell exhaustion</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td>low</td>
+<td><a href="../02-mechanisms/stem-cell-exhaustion.html">Stem Cell Exhaustion</a></td>
+</tr>
+<tr>
+<td>Loss of cellular identity</td>
+<td>mechanism</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td>low</td>
+<td><a href="../02-mechanisms/loss-of-cellular-identity.html">Loss of Cellular Identity</a></td>
+</tr>
+<tr>
+<td>Mitochondrial dysfunction</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>low-medium</td>
+<td><a href="../01-concepts/hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a></td>
+</tr>
+<tr>
+<td>Loss of proteostasis</td>
+<td>mechanism</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>low-medium</td>
+<td><a href="../01-concepts/hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a></td>
+</tr>
+<tr>
+<td>Deregulated nutrient sensing</td>
+<td>mechanism</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>medium</td>
+<td><a href="../01-concepts/hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unified-intervention-landscape-practical-frontier">Unified intervention landscape — practical + frontier</h2>
+<blockquote>
+<p><strong>Sorted by Potential Lifespan Influence.</strong> A high score means a potential ceiling, not a proof or recommendation for self-administration.</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Intervention / approach</th>
+<th>Targets</th>
+<th style="text-align: right;">Human evidence</th>
+<th style="text-align: right;">Preclinical support</th>
+<th style="text-align: right;">Potential lifespan influence</th>
+<th>Readiness</th>
+<th>Risk</th>
+<th>What is established now</th>
+<th>Animal / mechanistic signal</th>
+<th>Main constraint</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exercise</td>
+<td>multi-system resilience</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td>actionable now</td>
+<td>low</td>
+<td>strong function/morbidity benefits; mortality association</td>
+<td>broad multi-system benefits in models</td>
+<td>no proof of radical maximum-lifespan extension</td>
+<td><a href="../03-interventions/exercise.html">Exercise</a></td>
+</tr>
+<tr>
+<td>Sleep optimization</td>
+<td>multi-system resilience</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>actionable now</td>
+<td>low</td>
+<td>function/symptom/risk architecture</td>
+<td>indirect mechanistic support</td>
+<td>no direct generic lifespan RCT</td>
+<td><a href="../03-interventions/sleep.html">Sleep</a></td>
+</tr>
+<tr>
+<td>Caloric restriction / mild energy restriction</td>
+<td>nutrient sensing, inflammation</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td>actionable with caution</td>
+<td>low-medium</td>
+<td>biomarker/cardiometabolic benefits in humans</td>
+<td>strong cross-animal lifespan biology</td>
+<td>adherence, frailty and lean-mass trade-offs</td>
+<td><a href="../03-interventions/caloric-restriction.html">Caloric Restriction</a></td>
+</tr>
+<tr>
+<td>Omega-3 + vitamin D</td>
+<td>context-dependent risk modification</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td>actionable with context</td>
+<td>low</td>
+<td>selected indication support</td>
+<td>limited general longevity signal</td>
+<td>not a broad anti-aging therapy</td>
+<td><a href="../03-interventions/omega-3-and-vitamin-d.html">Omega-3 and Vitamin D</a></td>
+</tr>
+<tr>
+<td>Rapamycin / mTOR modulation</td>
+<td>nutrient sensing, autophagy</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td>clinically used for other indications; longevity use experimental</td>
+<td>medium</td>
+<td>no human lifespan endpoint</td>
+<td>replicated late-life mouse lifespan signal</td>
+<td>dose/schedule and immunometabolic trade-offs</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Senolytics</td>
+<td>senescent-cell burden</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>experimental</td>
+<td>medium-high</td>
+<td>early disease-context human pilots</td>
+<td>causal genetic-clearance and drug signals in old mice</td>
+<td>tissue specificity, marrow/immune toxicity</td>
+<td><a href="../03-interventions/senolytics.html">Senolytics</a></td>
+</tr>
+<tr>
+<td>Senomorphics</td>
+<td>SASP / inflammatory signaling</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td>experimental</td>
+<td>unknown</td>
+<td>limited</td>
+<td>mechanism-level animal support</td>
+<td>may suppress symptoms without durable repair</td>
+<td><a href="../03-interventions/senomorphics.html">Senomorphics</a></td>
+</tr>
+<tr>
+<td>Partial reprogramming therapies</td>
+<td>epigenetic state, cell identity</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>experimental; localized Phase 1 safety translation</td>
+<td>high/unknown</td>
+<td>no systemic human rejuvenation shown</td>
+<td>progeroid lifespan signal; +109% <strong>remaining</strong> lifespan in very old male mice</td>
+<td>delivery, dose window, cancer/identity risk</td>
+<td><a href="../03-interventions/partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a></td>
+</tr>
+<tr>
+<td>Telomerase gene therapy</td>
+<td>telomere maintenance / regenerative capacity</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td>preclinical</td>
+<td>high/unknown</td>
+<td>no established systemic human longevity therapy</td>
+<td>AAV-TERT longevity proof-of-principle in adult/old mice</td>
+<td>cancer surveillance, vector redosing, tissue control</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Cell, immune and organ regeneration</td>
+<td>tissue replacement, immune competence, organ failure</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td>indication-specific clinical use; broad longevity use experimental</td>
+<td>high/unknown</td>
+<td>transplantation and local cell therapies exist</td>
+<td>disease/tissue-specific regenerative models; no whole-organism lifespan proof</td>
+<td>immune compatibility, vascularization, multi-organ coordination</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Genome maintenance / targeted gene repair</td>
+<td>somatic damage, genome stability, cancer resistance</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td>theoretical / early platform research</td>
+<td>high/unknown</td>
+<td>no established systemic aging intervention</td>
+<td>compelling mechanism, but no broad lifespan intervention proof</td>
+<td>delivery to many tissues, off-target edits, mosaicism</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+<tr>
+<td>Plasma / systemic-factor rejuvenation</td>
+<td>circulating milieu, inflammation, regeneration</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>experimental</td>
+<td>medium-high</td>
+<td>no established systemic anti-aging effect</td>
+<td>mixed and model-dependent animal signals</td>
+<td>reproducibility, component identification, safety</td>
+<td><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to use this table:</strong> Choosing actions is a priority today. <code>Human evidence</code> and <code>Readiness</code>; for research tracking - <code>Potential lifespan influence</code> + <code>Preclinical support</code> High-potential rows are not medical advice.</p>
+<h2 id="species-comparison-anchors">Species comparison anchors</h2>
+<ul>
+<li><a href="../04-species-comparisons/humans.html">Humans</a></li>
+<li><a href="../04-species-comparisons/mice.html">Mice</a></li>
+<li><a href="../04-species-comparisons/naked-mole-rat.html">Naked Mole Rat</a></li>
+<li><a href="../04-species-comparisons/greenland-shark.html">Greenland Shark</a></li>
+<li><a href="../04-species-comparisons/hydra-and-low-senescence-models.html">Hydra and Low-Senescence Models</a></li>
+</ul>
+<h2 id="verification-updates-pass-1">Verification updates (pass 1)</h2>
+<ul>
+<li>Epigenetic information loss now has explicit causality-supporting mammalian literature in this vault, so it should not be treated as a mere correlational clock.</li>
+<li>Human senolytic evidence exists, but is still pilot-scale and disease-context-heavy.</li>
+<li>Partial reprogramming now has a verified human Phase 1 trial record in ophthalmology (<code>NCT07290244</code>), which upgrades it from hypothetical to early clinical translation.</li>
+<li>None of these points justify strong human lifespan-extension claims yet.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>To what extent is epigenetic drift a root cause rather than a mostly integral marker?</li>
+<li>Where is the real translational bottleneck for senolytics in humans?</li>
+<li>Can partial reprogramming be safely achieved without losing tissue-scale cellular identity?</li>
+<li>Which biomarkers correlate best with future healthspan, not just chronological age?</li>
+</ul>
+<h2 id="evidence-hygiene">Evidence hygiene</h2>
+<ul>
+<li>Raw theses from the initial dialogue: <a href="../05-evidence/claims-from-deepseek-dialog.html">Claims from DeepSeek Dialog</a></li>
+<li>A list of controversial or overly confident claims: <a href="../05-evidence/claims-needing-verification.html">Claims Needing Verification</a></li>
+<li>The short rule of interpretation: <a href="../01-concepts/how-to-read-longevity-evidence.html">How to Read Longevity Evidence</a></li>
+</ul><footer>Machine-assisted translation · <a href="https://github.com/Robopoopich/longevity/blob/main/vault/Longevity/00%20Dashboard/Aging%20Dashboard.md">Original note</a></footer></main></div>
+</body></html>

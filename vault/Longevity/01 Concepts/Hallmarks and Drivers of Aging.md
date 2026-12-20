@@ -20,7 +20,7 @@ tags: [longevity, aging, hallmarks]
 
 ## Coverage and limits of the framework
 
-Эти hallmarks — **рабочая карта причинных осей**, а не доказанный полный и достаточный набор причин старения. Современный расширенный framework также выделяет disabled macroautophagy, chronic inflammation, dysbiosis и altered mechanical properties (`Hallmarks of aging: An expanding universe`, Cell, 2023; PMID: `36599349`).
+Эти hallmarks — **рабочая карта причинных осей**, а не доказанный полный и достаточный набор причин старения. Современный расширенный framework также выделяет disabled macroautophagy, chronic inflammation и dysbiosis (`Hallmarks of aging: An expanding universe`, Cell, 2023; PMID: `36599349`).
 
 Для radical lifespan extension нужно, вероятно, не «выключить один hallmark», а одновременно:
 - восстанавливать cellular/epigenetic identity и регенеративный capacity;

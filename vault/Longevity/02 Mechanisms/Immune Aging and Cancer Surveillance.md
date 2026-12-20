@@ -47,7 +47,7 @@ Immune repair is not a stand-alone cure for aging. It is a **protection layer** 
 
 ## Evidence anchors
 
-- Nikolich-Žugich, *The twilight of immunity: emerging concepts in aging of the immune system*, Nature Immunology (2018). DOI: `10.1038/s41590-018-0171-x`.
+- Nikolich-Žugich, *The twilight of immunity: emerging concepts in aging of the immune system*, Nature Immunology (2018). DOI: `10.1038/s41590-017-0006-x`.
 - Jaiswal et al. (2014), PMID: `25426837`, for clonal hematopoiesis as a linked aging-risk process.
 
 ## Related

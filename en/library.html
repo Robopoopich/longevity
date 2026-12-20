@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library · Longevity</title>
+<link rel="alternate" hreflang="ru" href="../library.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body class="library">
+<header><a class="brand" href="index.html">Longevity</a><div class="links"><a href="home.html">All topics</a><a href="review.html">Research review</a><a href="library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../library.html">Русский</a></header>
+<div class="single">
+<main>
+<h1>Library</h1>
+<p>A bibliography of aging and longevity. Titles appear in the source language.</p>
+<form id="filters" role="search">
+<label>Search<input type="search" name="q" placeholder="Title, journal, DOI, PMID, ISBN"></label>
+<label>Type<select name="type">
+<option value="">All materials</option>
+<option value="article">Articles</option>
+<option value="book">Books and textbooks</option>
+<option value="guide">Guidelines and reports</option>
+<option value="registry">Registries</option></select></label>
+<label>Coverage<select name="status">
+<option value="">All records</option>
+<option value="review">In the review</option>
+<option value="notes">In the notes</option>
+<option value="index">Index only</option></select></label>
+<label>Year<select name="year"><option value="">All</option></select></label>
+<button type="reset">Reset</button></form>
+<div class="tools"><output aria-live="polite" id="count">Loading…</output>
+<a id="download" href="../publications/catalog.json" download>Download catalogue · JSON</a></div>
+<details><summary>Scope and sources</summary>
+<p>Snapshot of 20 December 2026. Includes note citations, a selection from OpenAlex, books and eight journals via Crossref, WHO documents and a ClinicalTrials.gov record. Coverage is partial. Indexing does not imply quality appraisal.
+<a href="https://github.com/Robopoopich/longevity#library">Method</a></p></details>
+<div id="results"></div>
+<div class="pages"><button id="prev" disabled>Previous</button><span id="page"></span>
+<button id="next" disabled>Next</button></div>
+<noscript>Enable JavaScript to search or download the JSON file.</noscript>
+<script src="../assets/library.js" defer></script><footer><a href="https://github.com/Robopoopich/longevity">Source on GitHub</a></footer></main></div>
+</body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Библиотека · Longevity</title>
+<link rel="alternate" hreflang="en" href="en/library.html">
+<link rel="stylesheet" href="assets/site.css">
+</head><body class="library">
+<header><a class="brand" href="index.html">Longevity</a><div class="links"><a href="home.html">Все темы</a><a href="review.html">Обзор исследований</a><a href="library.html">Библиотека</a></div><a class="switch" lang="en" hreflang="en" href="en/library.html">English</a></header>
+<div class="single">
+<main>
+<h1>Библиотека</h1>
+<p>Библиографический указатель по старению и долголетию. Названия приведены на языке источника.</p>
+<form id="filters" role="search">
+<label>Поиск<input type="search" name="q" placeholder="Название, журнал, DOI, PMID, ISBN"></label>
+<label>Тип<select name="type">
+<option value="">Все материалы</option>
+<option value="article">Статьи</option>
+<option value="book">Книги и учебники</option>
+<option value="guide">Руководства и отчёты</option>
+<option value="registry">Реестры</option></select></label>
+<label>В базе<select name="status">
+<option value="">Все записи</option>
+<option value="review">В обзоре</option>
+<option value="notes">В заметках</option>
+<option value="index">Только в указателе</option></select></label>
+<label>Год<select name="year"><option value="">Все</option></select></label>
+<button type="reset">Сбросить</button></form>
+<div class="tools"><output aria-live="polite" id="count">Загрузка…</output>
+<a id="download" href="publications/catalog.json" download>Скачать каталог · JSON</a></div>
+<details><summary>Охват и источники</summary>
+<p>Срез на 20 декабря 2026 года. Включены ссылки из заметок, тематическая выборка OpenAlex, книги и публикации восьми журналов из Crossref, документы ВОЗ и запись ClinicalTrials.gov. Указатель неполный. Индексация не означает оценку качества. Для поиска по-русски поддержаны основные термины.
+<a href="https://github.com/Robopoopich/longevity#library">Методика</a></p></details>
+<div id="results"></div>
+<div class="pages"><button id="prev" disabled>Назад</button><span id="page"></span>
+<button id="next" disabled>Далее</button></div>
+<noscript>Для поиска включите JavaScript или скачайте JSON.</noscript>
+<script src="assets/library.js" defer></script><footer><a href="https://github.com/Robopoopich/longevity">Исходники на GitHub</a></footer></main></div>
+</body></html>

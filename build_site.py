@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
+import os
 import re
+import shutil
 from pathlib import Path
 from urllib.parse import quote
 
@@ -56,10 +59,42 @@ td:first-child { color:var(--text); font-weight:500; } td a { color:#b9b8ff; }
 .hero p { color:#bdc3cc; font-size:17px; }
 .notice { background:rgba(113,112,255,.08); border:1px solid rgba(113,112,255,.24); border-radius:10px; padding:15px 18px; color:#d7d6ff; }
 .dashboard main > h1 + p { font-size:17px; color:#b9c0ca; padding:18px 20px; border:1px solid var(--line); background:rgba(255,255,255,.018); border-radius:10px; }
-.dashboard h2 { display:flex; align-items:center; gap:10px; }.dashboard h2::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px rgba(113,112,255,.9); }
+.dashboard main h2 { display:flex; align-items:center; gap:10px; }.dashboard main h2::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 16px rgba(113,112,255,.9); }
 footer { color:var(--subtle); font-size:12px; margin-top:60px; padding-top:20px; border-top:1px solid var(--line-subtle); }
 @media(max-width:900px) { .shell { display:block; } aside { position:relative; height:auto; border-right:0; border-bottom:1px solid var(--line-subtle); padding:16px 18px; } nav { display:flex; gap:5px; overflow:auto; padding-top:6px; } nav h2 { display:none; } nav a { white-space:nowrap; } .tagline { margin-bottom:8px; } main { padding:32px 18px 64px; } .hero { padding:24px; } }
 @media(max-width:560px) { body { font-size:15px; } h1 { font-size:34px; } h2 { font-size:22px; margin-top:38px; } .hero p { font-size:16px; } .table-scroll { border-radius:8px; margin-left:-2px; margin-right:-2px; } th,td { padding:11px 12px; } }
+header,.links,.tools,.pages { display:flex; align-items:center; gap:22px; }
+header { padding:18px clamp(18px,4vw,60px); border-bottom:1px solid var(--line); background:var(--panel); font-size:14px; }
+header .brand { margin:0 auto 0 0; font-size:21px; }
+.links a { color:var(--body); }
+.switch,button { padding:7px 14px; border:1px solid #474570; border-radius:8px; background:#1b1933; color:#d5d4ff; font:inherit; cursor:pointer; }
+button:disabled { opacity:.45; cursor:default; }
+.switch:hover,button:enabled:hover { background:#312d52; }
+main { min-width:0; overflow-wrap:anywhere; }
+.shell { min-height:0; }
+.single main { max-width:1200px; }
+.review main { max-width:880px; }
+.review main > p:first-of-type, .tools, details, .record small { color:#abb2bf; font-size:14px; }
+nav h2,footer { color:#9aa3b0; }
+h1 { hyphens:auto; }
+nav a { overflow-wrap:anywhere; }
+.dashboard main h2 { flex-wrap:wrap; }
+.table-scroll { max-width:100%; }
+.hero p { margin-bottom:0; }
+form { display:grid; grid-template-columns: minmax(200px,2fr) 1.3fr 1.2fr .7fr auto; align-items:end; gap:12px; margin:30px 0 20px; }
+label { font-size:13px; color:var(--muted); min-width:0; }
+input,select { display:block; font:400 15px/1.5 Inter,system-ui,sans-serif; width:100%; margin-top:5px; background:#17181b; border:1px solid #393942; color:#f8f8ff; border-radius:8px; padding:10px; height:46px; }
+form button { height:46px; font-size:14px; }
+.tools { justify-content:space-between; flex-wrap:wrap; gap:10px; }
+summary { cursor:pointer; padding:14px 0; }
+.record { padding:19px 0; border-top:1px solid var(--line); }
+.record h2 { font-size:18px; margin:4px 0 8px; letter-spacing:0; }
+.record h2 a { color:var(--text); }
+.record small { display:block; }
+.record a + a { margin-left:12px; }
+.pages { justify-content:center; margin-top:20px; }
+@media(max-width:900px) { form { grid-template-columns:1fr 1fr; } form label:first-child { grid-column:1/-1; } header { gap:14px; flex-wrap:wrap; } .links { order:3; width:100%; gap:16px; flex-wrap:wrap; } nav { padding-top:0; } }
+@media(max-width:560px) { header { font-size:13px; } .links { gap:10px; justify-content:space-between; } .links a { white-space:nowrap; } .card-grid { grid-template-columns:1fr; } .hero { padding:18px; } h1 { font-size:29px; } .pages { gap:10px; } .pages button { padding:7px 10px; } }
 '''
 
 
@@ -108,7 +143,7 @@ def main():
                 if cand in urls:
                     href = Path(urls[cand])
                     base = Path(urls[current]).parent
-                    relhref = Path(__import__('os').path.relpath(href, base)).as_posix()
+                    relhref = Path(os.path.relpath(href, base)).as_posix()
                     return f'[{label}]({relhref})'
             return f'<span title="Unresolved Obsidian link">{html.escape(label)}</span>'
         return re.sub(r'\[\[([^\]]+)\]\]', repl, text)
@@ -118,41 +153,160 @@ def main():
         group = rel.parts[0] if len(rel.parts) > 1 else 'Start here'
         groups.setdefault(group, []).append((rel, title_for(rel, text)))
 
-    def navigation(current: Path) -> str:
-        out = ['<a class="brand" href="%s">Longevity<br>Knowledge Base</a>' % Path(__import__('os').path.relpath('index.html', Path(urls[current]).parent)).as_posix(), '<div class="tagline">Evidence-aware aging research</div>', '<nav>']
-        for group, items in groups.items():
-            out.append(f'<h2>{html.escape(group)}</h2>')
-            for rel, title in items:
-                href = Path(__import__('os').path.relpath(urls[rel], Path(urls[current]).parent)).as_posix()
-                active = ' active' if rel == current else ''
-                out.append(f'<a class="{active.strip()}" href="{href}">{html.escape(title)}</a>')
-        out.append('</nav>')
-        return ''.join(out)
-
     md = markdown.Markdown(extensions=['tables', 'fenced_code', 'sane_lists', 'toc'])
+    pages = {}
     for rel, raw in texts.items():
         body = convert_wikilinks(strip_frontmatter(raw), rel)
         content = md.reset().convert(body)
-        content = re.sub(r'(<table>.*?</table>)', r'<div class="table-scroll">\1</div>', content, flags=re.S)
-        destination = out / urls[rel]
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        css_href = Path(__import__('os').path.relpath(out / 'assets/site.css', destination.parent)).as_posix()
-        source_url = f'{REPOSITORY}/blob/main/{quote((SOURCE / rel).relative_to(ROOT).as_posix())}'
-        page_kind = 'dashboard' if rel == Path('00 Dashboard/Aging Dashboard.md') else 'note'
-        page = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title_for(rel, raw))} · Longevity Knowledge Base</title><link rel="stylesheet" href="{css_href}"></head><body class="{page_kind}"><div class="shell"><aside>{navigation(rel)}</aside><main><div class="meta">Longevity Knowledge Base · evidence-aware research notes</div>{content}<footer><a href="{source_url}">Исходник заметки на GitHub</a></footer></main></div></body></html>'''
-        destination.write_text(page, encoding='utf-8')
+        if 'Unresolved Obsidian link' in content:
+            raise ValueError(f'Unresolved wikilink in {rel}')
+        pages[rel] = re.sub(r'(<table>.*?</table>)', r'<div class="table-scroll">\1</div>', content, flags=re.S)
 
-    dashboard = Path('00 Dashboard/Aging Dashboard.md')
-    dashboard_link = urls[dashboard]
-    cards = []
-    for rel in [Path('03 Interventions/Exercise.md'), Path('03 Interventions/Sleep.md'), Path('03 Interventions/Caloric Restriction.md'), Path('03 Interventions/Omega-3 and Vitamin D.md'), Path('03 Interventions/Senolytics.md'), Path('03 Interventions/Partial Reprogramming Therapies.md')]:
-        cards.append(f'<a class="card" href="{urls[rel]}"><strong>{html.escape(title_for(rel, texts[rel]))}</strong><small>{"Practical now" if "Exercise" in rel.name or "Sleep" in rel.name else "Evidence note"}</small></a>')
-    index = f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Longevity Knowledge Base</title><link rel="stylesheet" href="assets/site.css"></head><body><main><section class="hero"><div class="meta">PUBLIC RESEARCH DASHBOARD</div><h1>Longevity Knowledge Base</h1><p>Структурированная база по биологии старения, интервенциям и уровню доказательности. Доказанные human effects, promising preclinical directions и speculative upside отмечены отдельно.</p></section><div class="notice"><strong>Как читать:</strong> смотрите отдельно на biomarkers, function, morbidity и mortality/lifespan. Ранние мышиные данные не равны доказанному эффекту у людей.</div><h2>Открыть дашборд</h2><div class="card-grid"><a class="card" href="{dashboard_link}"><strong>Aging Dashboard</strong><small>Главная таблица факторов, интервенций и доказательности</small></a><a class="card" href="{urls[Path('00 Dashboard/Executive Summary.md')]}"><strong>Executive Summary</strong><small>Ключевые выводы в коротком виде</small></a><a class="card" href="{urls[Path('05 Evidence/Human Clinical Evidence.md')]}"><strong>Human Clinical Evidence</strong><small>Проверенные данные у людей</small></a></div><h2>Key intervention notes</h2><div class="card-grid">{''.join(cards)}</div><footer><a href="{REPOSITORY}">База знаний на GitHub</a></footer></main></body></html>'''
-    (out / 'index.html').write_text(index, encoding='utf-8')
+    for language in ('ru', 'en'):
+        english = language == 'en'
+        base = out / 'en' if english else out
+        other = out if english else out / 'en'
+        translations = json.loads((ROOT / 'translations' / f'{language}.json').read_text(encoding='utf-8'))
+
+        def label(ru, en):
+            return en if english else ru
+
+        def translate(text):
+            return html.escape(translations.get(text, text))
+
+        def localize(content):
+            # Keep element attributes, IDs, code and URLs intact across languages.
+            def replace(match):
+                source = html.unescape(match[0].strip())
+                if source in translations:
+                    return match[0].replace(match[0].strip(), translate(source))
+                return match[0]
+            parts = re.split(r'(<code>.*?</code>|<[^>]+>)', content, flags=re.S)
+            for i in range(0, len(parts), 2):
+                parts[i] = re.sub(r'[^\n]+', replace, parts[i])
+            return ''.join(parts)
+
+        def navigation(current):
+            links = ['<nav>']
+            for group, items in groups.items():
+                heading = group.split(' ', 1)[-1] if group[:2].isdigit() else group
+                links.append(f'<h2>{translate(heading)}</h2>')
+                for file, title in items:
+                    href = os.path.relpath(urls[file], Path(urls[current]).parent)
+                    active = ' class="active" aria-current="page"' if file == current else ''
+                    links.append(f'<a{active} href="{href}">{translate(title)}</a>')
+            return ''.join(links) + '</nav>'
+
+        review = label('Обзор исследований', 'Research review')
+        library = label('Библиотека', 'Library')
+        overview = label('Все темы', 'All topics')
+        brand = label('База знаний о долголетии', 'Longevity Knowledge Base')
+
+        def render(route, title, body, sidebar='', footer='', kind='note'):
+            dest = base / route
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            prefix = '../' * (len(Path(route).parts) - 1)
+            assets = os.path.relpath(out / 'assets', dest.parent)
+            alternate = os.path.relpath(other / route, dest.parent)
+            lang = label('en', 'ru')
+            links = ''.join(f'<a href="{prefix}{url}">{name}</a>' for url, name in [
+                ('home.html', overview), ('review.html', review), ('library.html', library)])
+            switch = f'<a class="switch" lang="{lang}" hreflang="{lang}" href="{alternate}">{label("English", "Русский")}</a>'
+            if not footer:
+                footer = f'<a href="{REPOSITORY}">{label("Исходники на GitHub", "Source on GitHub")}</a>'
+            page = f"""<!doctype html>
+<html lang="{language}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Longevity</title>
+<link rel="alternate" hreflang="{lang}" href="{alternate}">
+<link rel="stylesheet" href="{assets}/site.css">
+</head><body class="{kind}">
+<header><a class="brand" href="{prefix}index.html">Longevity</a><div class="links">{links}</div>{switch}</header>
+<div class="{'shell' if sidebar else 'single'}">{sidebar}
+<main>{body}<footer>{footer}</footer></main></div>
+</body></html>"""
+            dest.write_text(page, encoding='utf-8')
+
+        for rel, content in pages.items():
+            source_url = f'{REPOSITORY}/blob/main/{quote((SOURCE / rel).relative_to(ROOT).as_posix())}'
+            footer = label('Машинный перевод с редактурой', 'Machine-assisted translation')
+            footer += f' · <a href="{source_url}">{label("Исходная заметка", "Original note")}</a>'
+            kind = 'dashboard' if rel.name == 'Aging Dashboard.md' else 'note'
+            render(urls[rel], translate(title_for(rel, texts[rel])), localize(content),
+                   f'<aside>{navigation(rel)}</aside>', footer, kind)
+
+        def card(href, title, caption):
+            return f'<a class="card" href="{href}"><strong>{title}</strong><small>{caption}</small></a>'
+
+        intro = label('Биология старения, продолжительность здоровой жизни и методы, которые изучают сегодня.',
+                      'Explore the biology of aging, healthy lifespan and interventions under study.')
+        body = f'<section class="hero"><h1>{brand}</h1><p>{intro}</p></section>'
+        body += '<div class="card-grid">'
+        body += card('review.html', review, label('Что изменили новые данные о подвижности, биомаркерах и клеточной терапии',
+                                                  'What new evidence says about mobility, biomarkers and cell therapy'))
+        body += card('library.html', library, label('Поиск по статьям, книгам, руководствам и реестрам',
+                                                   'Search articles, books, guidance and trial records'))
+        body += card('home.html', overview, label('Механизмы старения, виды животных и исследования у людей',
+                                                  'Mechanisms of aging, animal models and human studies'))
+        body += '</div><div class="notice">' + label(
+            'Изменение биомаркера само по себе не доказывает продления жизни. Учитывайте, кого изучали, что измеряли и как долго наблюдали.',
+            'Biomarker changes alone cannot establish longer life. Check the population, outcome and follow-up period.') + '</div>'
+        for heading, names in [
+            (label('Обзорные материалы', 'Overview'), ['Aging Dashboard', 'Executive Summary', 'Human Clinical Evidence']),
+            (label('Вмешательства', 'Interventions'), ['Exercise', 'Sleep', 'Caloric Restriction', 'Omega-3 and Vitamin D', 'Senolytics', 'Partial Reprogramming Therapies'])]:
+            body += f'<h2>{heading}</h2><div class="card-grid">'
+            for name in names:
+                file = title_map[name]
+                body += f'<a class="card" href="{urls[file]}">{translate(name)}</a>'
+            body += '</div>'
+        render('index.html', brand, body)
+
+        review_text = (ROOT / 'publications' / f'review.{language}.md').read_text(encoding='utf-8')
+        render('review.html', review, md.reset().convert(review_text), kind='review')
+        render('library.html', library, library_page(label, '../' if english else ''), kind='library')
+
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets/site.css').write_text(CSS, encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
-    print(f'Built {len(texts)} note pages + homepage at {out}')
+    if out != ROOT:
+        for name in ['assets/library.js', 'publications/catalog.json']:
+            (out / name).parent.mkdir(exist_ok=True)
+            shutil.copyfile(ROOT / name, out / name)
+    print(f'Built {len(pages) + 3} pages per language at {out}')
+
+
+def library_page(label, prefix):
+    return f"""
+<h1>{label('Библиотека', 'Library')}</h1>
+<p>{label('Библиографический указатель по старению и долголетию. Названия приведены на языке источника.',
+          'A bibliography of aging and longevity. Titles appear in the source language.')}</p>
+<form id="filters" role="search">
+<label>{label('Поиск', 'Search')}<input type="search" name="q" placeholder="{label('Название, журнал, DOI, PMID, ISBN', 'Title, journal, DOI, PMID, ISBN')}"></label>
+<label>{label('Тип', 'Type')}<select name="type">
+<option value="">{label('Все материалы', 'All materials')}</option>
+<option value="article">{label('Статьи', 'Articles')}</option>
+<option value="book">{label('Книги и учебники', 'Books and textbooks')}</option>
+<option value="guide">{label('Руководства и отчёты', 'Guidelines and reports')}</option>
+<option value="registry">{label('Реестры', 'Registries')}</option></select></label>
+<label>{label('В базе', 'Coverage')}<select name="status">
+<option value="">{label('Все записи', 'All records')}</option>
+<option value="review">{label('В обзоре', 'In the review')}</option>
+<option value="notes">{label('В заметках', 'In the notes')}</option>
+<option value="index">{label('Только в указателе', 'Index only')}</option></select></label>
+<label>{label('Год', 'Year')}<select name="year"><option value="">{label('Все', 'All')}</option></select></label>
+<button type="reset">{label('Сбросить', 'Reset')}</button></form>
+<div class="tools"><output aria-live="polite" id="count">{label('Загрузка…','Loading…')}</output>
+<a id="download" href="{prefix}publications/catalog.json" download>{label('Скачать каталог', 'Download catalogue')} · JSON</a></div>
+<details><summary>{label('Охват и источники','Scope and sources')}</summary>
+<p>{label('Срез на 20 декабря 2026 года. Включены ссылки из заметок, тематическая выборка OpenAlex, книги и публикации восьми журналов из Crossref, документы ВОЗ и запись ClinicalTrials.gov. Указатель неполный. Индексация не означает оценку качества. Для поиска по-русски поддержаны основные термины.',
+          'Snapshot of 20 December 2026. Includes note citations, a selection from OpenAlex, books and eight journals via Crossref, WHO documents and a ClinicalTrials.gov record. Coverage is partial. Indexing does not imply quality appraisal.')}
+<a href="{REPOSITORY}#library">{label('Методика','Method')}</a></p></details>
+<div id="results"></div>
+<div class="pages"><button id="prev" disabled>{label('Назад','Previous')}</button><span id="page"></span>
+<button id="next" disabled>{label('Далее','Next')}</button></div>
+<noscript>{label('Для поиска включите JavaScript или скачайте JSON.', 'Enable JavaScript to search or download the JSON file.')}</noscript>
+<script src="{prefix}assets/library.js" defer></script>"""
+
 
 if __name__ == '__main__':
     main()

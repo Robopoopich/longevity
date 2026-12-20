@@ -33,7 +33,7 @@ best_view: markdown-table
 Шкалы Human evidence и Preclinical support: 1 = низко, 5 = высоко.
 
 ## Executive snapshot
-- Наиболее practically useful interventions сегодня: [[03 Interventions/Exercise]], [[03 Interventions/Sleep]], [[03 Interventions/Caloric Restriction]], [[03 Interventions/Omega-3 and Vitamin D]].
+- Interventions assessed below have different levels of evidence and different indications: [[03 Interventions/Exercise]], [[03 Interventions/Sleep]], [[03 Interventions/Caloric Restriction]], [[03 Interventions/Omega-3 and Vitamin D]].
 - Наиболее scientifically exciting but uncertain directions: [[02 Mechanisms/Partial Reprogramming]], [[03 Interventions/Senolytics]], [[03 Interventions/Partial Reprogramming Therapies]].
 - Для radical-стратегии центральны не только reset клеточного состояния, но и [[02 Mechanisms/Cancer, Somatic Mosaicism, and Rejuvenation|clonal/cancer safety]], repair coverage, delivery и остаточная смертность; рабочая карта: [[00 Dashboard/Radical Repair Matrix]].
 - Эпигенетический дрейф выглядит важным, но в базе рассматривается как **один из центральных механизмов**, а не как единственная причина старения.
@@ -59,7 +59,7 @@ best_view: markdown-table
 
 | Направление | Animal signal | Human translation | Potential human upside | Главная оговорка | Detail |
 |---|---|---|---|---|---|
-| Partial reprogramming | OSKM: lifespan signal in progeroid mice; OSK: +109% **remaining** median lifespan in very old male mice | First localized Phase 1 safety study | **Единственный текущий candidate с theoretical decades-scale / multi-tissue ceiling** | remaining lifespan ≠ full lifespan; delivery/cancer/identity risk | [[05 Evidence/Radical Longevity Frontier]] |
+| Partial reprogramming | OSKM: lifespan signal in progeroid mice; OSK: +109% **remaining** median lifespan in very old male mice | First localized Phase 1 safety study | **The effect on human lifespan is unknown** | remaining lifespan ≠ full lifespan; delivery/cancer/identity risk | [[05 Evidence/Radical Longevity Frontier]] |
 | Senolytics | Causal genetic-clearance and drug signals in old mice | Early disease-context human pilots | Possibly material, but not credibly radical yet | tissue specificity and long-term safety unknown | [[03 Interventions/Senolytics]] |
 | Rapamycin / mTOR | Replicated late-life mouse lifespan signal | Existing drugs, no human longevity endpoint | Plausible incremental-to-material; unknown | clinical use ≠ lifespan proof | [[05 Evidence/Radical Longevity Frontier]] |
 | Telomerase gene therapy | Adult/old mouse longevity proof-of-principle | No established systemic anti-aging clinical therapy | Theoretical material/large in combinations; highly speculative | cancer surveillance and delivery | [[05 Evidence/Radical Longevity Frontier]] |

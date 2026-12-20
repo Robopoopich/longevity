@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Causal Damage Registry · Longevity</title>
+<link rel="alternate" hreflang="ru" href="../../01-concepts/causal-damage-registry.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body class="note">
+<header><a class="brand" href="../index.html">Longevity</a><div class="links"><a href="../home.html">All topics</a><a href="../review.html">Research review</a><a href="../library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../../01-concepts/causal-damage-registry.html">Русский</a></header>
+<div class="shell"><aside><nav><h2>Dashboard</h2><a href="../00-dashboard/aging-dashboard.html">Aging Dashboard</a><a href="../00-dashboard/decision-summary-priorities-expected-effects-and-readiness.html">Decision Summary — Priorities, Expected Effects, and Readiness</a><a href="../00-dashboard/executive-summary.html">Executive Summary</a><a href="../00-dashboard/radical-repair-matrix.html">Radical Repair Matrix</a><h2>Concepts</h2><a class="active" aria-current="page" href="causal-damage-registry.html">Causal Damage Registry</a><a href="hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a><a href="healthspan-vs-lifespan.html">Healthspan vs Lifespan</a><a href="how-to-read-longevity-evidence.html">How to Read Longevity Evidence</a><h2>Mechanisms</h2><a href="../02-mechanisms/brain-aging-circuit-integrity-and-repair.html">Brain Aging, Circuit Integrity, and Repair</a><a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">Cancer, Somatic Mosaicism, and Rejuvenation</a><a href="../02-mechanisms/cellular-senescence-and-sasp.html">Cellular Senescence and SASP</a><a href="../02-mechanisms/dna-methylation-and-epigenetic-drift.html">DNA Methylation and Epigenetic Drift</a><a href="../02-mechanisms/fibrosis-ecm-and-mechanical-aging.html">Fibrosis, Extracellular Matrix, and Mechanical Aging</a><a href="../02-mechanisms/immune-aging-and-cancer-surveillance.html">Immune Aging and Cancer Surveillance</a><a href="../02-mechanisms/inflammaging.html">Inflammaging</a><a href="../02-mechanisms/loss-of-cellular-identity.html">Loss of Cellular Identity</a><a href="../02-mechanisms/mitochondrial-quality-control-and-heteroplasmy.html">Mitochondrial Quality Control and Heteroplasmy</a><a href="../02-mechanisms/partial-reprogramming.html">Partial Reprogramming</a><a href="../02-mechanisms/proteostasis-autophagy-and-aggregate-damage.html">Proteostasis, Autophagy, and Aggregate Damage</a><a href="../02-mechanisms/somatic-mutations-and-clonal-hematopoiesis.html">Somatic Mutations and Clonal Hematopoiesis</a><a href="../02-mechanisms/stem-cell-exhaustion.html">Stem Cell Exhaustion</a><a href="../02-mechanisms/vascular-aging-perfusion-and-organ-reserve.html">Vascular Aging, Perfusion, and Organ Reserve</a><h2>Interventions</h2><a href="../03-interventions/caloric-restriction.html">Caloric Restriction</a><a href="../03-interventions/exercise.html">Exercise</a><a href="../03-interventions/omega-3-and-vitamin-d.html">Omega-3 and Vitamin D</a><a href="../03-interventions/partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a><a href="../03-interventions/rejuvenation-safety-architecture.html">Rejuvenation Safety Architecture</a><a href="../03-interventions/senolytics.html">Senolytics</a><a href="../03-interventions/senomorphics.html">Senomorphics</a><a href="../03-interventions/sleep.html">Sleep</a><h2>Species Comparisons</h2><a href="../04-species-comparisons/bats.html">Bats</a><a href="../04-species-comparisons/greenland-shark.html">Greenland Shark</a><a href="../04-species-comparisons/humans.html">Humans</a><a href="../04-species-comparisons/hydra-and-low-senescence-models.html">Hydra and Low-Senescence Models</a><a href="../04-species-comparisons/mice.html">Mice</a><a href="../04-species-comparisons/naked-mole-rat.html">Naked Mole Rat</a><h2>Evidence</h2><a href="../05-evidence/animal-lifespan-evidence.html">Animal Lifespan Evidence</a><a href="../05-evidence/claims-needing-verification.html">Claims Needing Verification</a><a href="../05-evidence/claims-from-deepseek-dialog.html">Claims from DeepSeek Dialog</a><a href="../05-evidence/human-clinical-evidence.html">Human Clinical Evidence</a><a href="../05-evidence/killer-experiments-for-radical-rejuvenation.html">Killer Experiments for Radical Rejuvenation</a><a href="../05-evidence/partial-reprogramming-evidence-translation-and-gates.html">Partial Reprogramming — Evidence, Translation, and Gates</a><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a><a href="../05-evidence/radical-longevity-translation-landscape.html">Radical Longevity Translation Landscape</a><h2>Practical Use</h2><a href="../06-practical-use/personal-health-data-system.html">Personal Health Data System</a><a href="../06-practical-use/what-seems-actionable-now.html">What Seems Actionable Now</a><h2>Meta</h2><a href="../99-meta/next-research-pass-personal-health-and-decision-infrastructure.html">Next Research Pass — Personal Health and Decision Infrastructure</a><a href="../99-meta/next-research-program-maximal-lifespan.html">Next Research Program — Maximal Lifespan</a><a href="../99-meta/research-backlog.html">Research Backlog</a><h2>Start here</h2><a href="../home.html">Longevity Knowledge Base</a></nav></aside>
+<main><h1 id="causal-damage-registry">Causal Damage Registry</h1>
+<h2 id="purpose">Purpose</h2>
+<p>This note translates the base from the Hallmarks list into an engineering map: <strong>What damage accumulates → how it causes loss of function and death → what class of technology can fix it → what remains unresolved</strong>.</p>
+<p><code>Hallmark</code> For radical longevity, it is more important to prove that interfering with a node changes long-term function or survival, not just a beautiful biomarker.</p>
+<h2 id="rules-of-evidence">Rules of evidence</h2>
+<ul>
+<li><strong>Marker:</strong> Measurement predicts age/risk, but changing it does not prove repair.</li>
+<li><strong>Mechanism:</strong> There is a plausible causal chain and a functional effect in the model.</li>
+<li><strong>Causal repair target:</strong> Directed manipulation reduces damage and improves stable function, ideally in the old organism.</li>
+<li><strong>Whole-body sufficiency:</strong> Node closure reduces a significant proportion of residual mortality, and no known single target has yet shown this in humans.</li>
+</ul>
+<h2 id="registry">Registry</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Damage / failure mode</th>
+<th>Causal status</th>
+<th>Main consequences</th>
+<th>Candidate repair classes</th>
+<th>Critical measurement</th>
+<th>Residual risk if repaired alone</th>
+<th style="text-align: right;">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Somatic mutations, chromosomal alterations and clonal evolution</td>
+<td>causal in cancer; broader aging role partly unresolved</td>
+<td>cancer, dysfunctional clones, tissue mosaicism</td>
+<td>mutation-aware cell selection, targeted editing, immune clearance, replacement</td>
+<td>deep sequencing, CNV/SV, clonal dynamics, tumor surveillance</td>
+<td>other aged but non-mutant cells; missed subclones</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Epigenetic information loss / loss of cellular identity</td>
+<td>causality-supported in mammalian models; human magnitude unknown</td>
+<td>impaired tissue function and regeneration</td>
+<td>partial reprogramming, epigenome editing, controlled cell replacement</td>
+<td>identity/function recovery plus long follow-up</td>
+<td>tumorigenesis, dedifferentiation, accumulated DNA damage</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Stem-cell exhaustion and pathological clonal selection</td>
+<td>strong mechanism; heterogeneous by tissue</td>
+<td>poor repair, immune decline, marrow dysfunction</td>
+<td>niche repair, cell replacement, selective clone removal</td>
+<td>lineage output, engraftment, clonal diversity</td>
+<td>cancer selection and damaged microenvironment</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Senescent-cell burden and SASP</td>
+<td>causal intervention signal in mice; human translation early</td>
+<td>inflammation, fibrosis, impaired regeneration</td>
+<td>selective senolytics, immune-mediated clearance, senomorphics</td>
+<td>tissue-specific cell identity, function, toxicity</td>
+<td>beneficial senescence loss; unrepaired damage source</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Immune aging and surveillance failure</td>
+<td>strong plausibility; intervention evidence mixed</td>
+<td>infection, cancer escape, poor repair</td>
+<td>thymic/hematopoietic regeneration, engineered immune cells, vaccines</td>
+<td>repertoire diversity, response, autoimmunity, tumor control</td>
+<td>non-immune tissue damage persists</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Extracellular-matrix crosslinks, fibrosis, mechanical aging</td>
+<td>causal locally; systemic lifespan contribution unresolved</td>
+<td>stiff vessels/organs, failed regeneration</td>
+<td>crosslink breaking, anti-fibrotic repair, matrix replacement</td>
+<td>biomechanics and organ function</td>
+<td>genomic and cellular defects</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Mitochondrial damage and quality-control failure</td>
+<td>causal for particular diseases; systemic hierarchy unresolved</td>
+<td>energy failure, inflammation, tissue decline</td>
+<td>mitophagy modulation, mitochondrial replacement/editing</td>
+<td>heteroplasmy, respiration, long-term function</td>
+<td>nuclear/genomic and tissue architecture damage</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Proteostasis failure / aggregates</td>
+<td>causal in specific proteopathies</td>
+<td>neurodegeneration, cell stress</td>
+<td>enhanced clearance, stabilizers, gene/RNA suppression, replacement</td>
+<td>aggregate burden <strong>and</strong> clinical function</td>
+<td>other damage classes, off-target clearance</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Vascular and organ architecture loss</td>
+<td>causal for major mortality routes</td>
+<td>ischemia, organ failure, impaired delivery</td>
+<td>regeneration, engineered organs, matrix/vascular repair</td>
+<td>perfusion, reserve, durable organ function</td>
+<td>systemic aging and malignancy</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>Brain circuit/cell loss</td>
+<td>causal for cognition and independence</td>
+<td>dementia, frailty, loss of self</td>
+<td>neuroprotection, replacement, circuit repair</td>
+<td>cognition, identity-relevant function, long follow-up</td>
+<td>integration and tumor risk</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="required-fields-for-every-future-mechanism-note">Required fields for every future mechanism note</h2>
+<ol>
+<li><strong>Damage definition:</strong> what physical/informational state is abnormal?</li>
+<li><strong>Causal experiment:</strong> what intervention supports causality?</li>
+<li><strong>Tissue and age scope:</strong> which cells, and does it work in old subjects?</li>
+<li><strong>Repair hypothesis:</strong> remove, repair, replace, reset, or compensate?</li>
+<li><strong>Verification:</strong> what demonstrates repair beyond a clock/marker?</li>
+<li><strong>Cancer and evolutionary risk:</strong> does repair expand a risky clone or relax a tumor-suppression barrier?</li>
+<li><strong>Combination dependency:</strong> what other repair is needed for durable whole-body benefit?</li>
+<li><strong>Translation gate:</strong> delivery, repeat dosing, manufacturability, monitoring, regulation.</li>
+</ol>
+<h2 id="core-inference">Core inference</h2>
+<p>A future radical intervention should be evaluated by <strong>damage coverage × repair quality × safety × delivery × residual mortality</strong>, not by a single lifespan percentage in one model.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a></li>
+<li><a href="../00-dashboard/radical-repair-matrix.html">Radical Repair Matrix</a></li>
+<li><a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">Cancer, Somatic Mosaicism, and Rejuvenation</a></li>
+<li><a href="../03-interventions/rejuvenation-safety-architecture.html">Rejuvenation Safety Architecture</a></li>
+</ul><footer>Machine-assisted translation · <a href="https://github.com/Robopoopich/longevity/blob/main/vault/Longevity/01%20Concepts/Causal%20Damage%20Registry.md">Original note</a></footer></main></div>
+</body></html>

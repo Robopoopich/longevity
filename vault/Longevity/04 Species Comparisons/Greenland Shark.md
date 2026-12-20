@@ -9,7 +9,7 @@ tags: [longevity, species]
 Гренландская акула — экстремальный пример очень медленной жизненной стратегии и большой продолжительности жизни.
 
 ## What is actually solid
-- Вид широко обсуждается как один из самых долгоживущих позвоночных.
+- Radiocarbon dating of eye lenses from 28 female sharks supports a lifespan of at least 272 years. The oldest animal’s age is an estimate. [Nielsen et al., Science (2016)](https://pubmed.ncbi.nlm.nih.gov/27516602/)
 - Базовая биология и longevity framing подтверждаются обзорными/описательными источниками.
   - `Greenland shark may live 400 years, smashing longevity record` — DOI: `10.1126/science.aag0748`
   - `Biology of the Greenland shark` — DOI: `10.1111/j.1095-8649.2012.03257.x`

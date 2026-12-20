@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rejuvenation Safety Architecture · Longevity</title>
+<link rel="alternate" hreflang="ru" href="../../03-interventions/rejuvenation-safety-architecture.html">
+<link rel="stylesheet" href="../../assets/site.css">
+</head><body class="note">
+<header><a class="brand" href="../index.html">Longevity</a><div class="links"><a href="../home.html">All topics</a><a href="../review.html">Research review</a><a href="../library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../../03-interventions/rejuvenation-safety-architecture.html">Русский</a></header>
+<div class="shell"><aside><nav><h2>Dashboard</h2><a href="../00-dashboard/aging-dashboard.html">Aging Dashboard</a><a href="../00-dashboard/decision-summary-priorities-expected-effects-and-readiness.html">Decision Summary — Priorities, Expected Effects, and Readiness</a><a href="../00-dashboard/executive-summary.html">Executive Summary</a><a href="../00-dashboard/radical-repair-matrix.html">Radical Repair Matrix</a><h2>Concepts</h2><a href="../01-concepts/causal-damage-registry.html">Causal Damage Registry</a><a href="../01-concepts/hallmarks-and-drivers-of-aging.html">Hallmarks and Drivers of Aging</a><a href="../01-concepts/healthspan-vs-lifespan.html">Healthspan vs Lifespan</a><a href="../01-concepts/how-to-read-longevity-evidence.html">How to Read Longevity Evidence</a><h2>Mechanisms</h2><a href="../02-mechanisms/brain-aging-circuit-integrity-and-repair.html">Brain Aging, Circuit Integrity, and Repair</a><a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">Cancer, Somatic Mosaicism, and Rejuvenation</a><a href="../02-mechanisms/cellular-senescence-and-sasp.html">Cellular Senescence and SASP</a><a href="../02-mechanisms/dna-methylation-and-epigenetic-drift.html">DNA Methylation and Epigenetic Drift</a><a href="../02-mechanisms/fibrosis-ecm-and-mechanical-aging.html">Fibrosis, Extracellular Matrix, and Mechanical Aging</a><a href="../02-mechanisms/immune-aging-and-cancer-surveillance.html">Immune Aging and Cancer Surveillance</a><a href="../02-mechanisms/inflammaging.html">Inflammaging</a><a href="../02-mechanisms/loss-of-cellular-identity.html">Loss of Cellular Identity</a><a href="../02-mechanisms/mitochondrial-quality-control-and-heteroplasmy.html">Mitochondrial Quality Control and Heteroplasmy</a><a href="../02-mechanisms/partial-reprogramming.html">Partial Reprogramming</a><a href="../02-mechanisms/proteostasis-autophagy-and-aggregate-damage.html">Proteostasis, Autophagy, and Aggregate Damage</a><a href="../02-mechanisms/somatic-mutations-and-clonal-hematopoiesis.html">Somatic Mutations and Clonal Hematopoiesis</a><a href="../02-mechanisms/stem-cell-exhaustion.html">Stem Cell Exhaustion</a><a href="../02-mechanisms/vascular-aging-perfusion-and-organ-reserve.html">Vascular Aging, Perfusion, and Organ Reserve</a><h2>Interventions</h2><a href="caloric-restriction.html">Caloric Restriction</a><a href="exercise.html">Exercise</a><a href="omega-3-and-vitamin-d.html">Omega-3 and Vitamin D</a><a href="partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a><a class="active" aria-current="page" href="rejuvenation-safety-architecture.html">Rejuvenation Safety Architecture</a><a href="senolytics.html">Senolytics</a><a href="senomorphics.html">Senomorphics</a><a href="sleep.html">Sleep</a><h2>Species Comparisons</h2><a href="../04-species-comparisons/bats.html">Bats</a><a href="../04-species-comparisons/greenland-shark.html">Greenland Shark</a><a href="../04-species-comparisons/humans.html">Humans</a><a href="../04-species-comparisons/hydra-and-low-senescence-models.html">Hydra and Low-Senescence Models</a><a href="../04-species-comparisons/mice.html">Mice</a><a href="../04-species-comparisons/naked-mole-rat.html">Naked Mole Rat</a><h2>Evidence</h2><a href="../05-evidence/animal-lifespan-evidence.html">Animal Lifespan Evidence</a><a href="../05-evidence/claims-needing-verification.html">Claims Needing Verification</a><a href="../05-evidence/claims-from-deepseek-dialog.html">Claims from DeepSeek Dialog</a><a href="../05-evidence/human-clinical-evidence.html">Human Clinical Evidence</a><a href="../05-evidence/killer-experiments-for-radical-rejuvenation.html">Killer Experiments for Radical Rejuvenation</a><a href="../05-evidence/partial-reprogramming-evidence-translation-and-gates.html">Partial Reprogramming — Evidence, Translation, and Gates</a><a href="../05-evidence/radical-longevity-frontier.html">Radical Longevity Frontier</a><a href="../05-evidence/radical-longevity-translation-landscape.html">Radical Longevity Translation Landscape</a><h2>Practical Use</h2><a href="../06-practical-use/personal-health-data-system.html">Personal Health Data System</a><a href="../06-practical-use/what-seems-actionable-now.html">What Seems Actionable Now</a><h2>Meta</h2><a href="../99-meta/next-research-pass-personal-health-and-decision-infrastructure.html">Next Research Pass — Personal Health and Decision Infrastructure</a><a href="../99-meta/next-research-program-maximal-lifespan.html">Next Research Program — Maximal Lifespan</a><a href="../99-meta/research-backlog.html">Research Backlog</a><h2>Start here</h2><a href="../home.html">Longevity Knowledge Base</a></nav></aside>
+<main><h1 id="rejuvenation-safety-architecture">Rejuvenation Safety Architecture</h1>
+<h2 id="objective">Objective</h2>
+<p>Define what a radical rejuvenation intervention must prove before it can be considered a plausible whole-body therapy. The target is <strong>not</strong> merely a younger molecular marker; it is durable restored function without increasing cancer, loss of identity, organ damage or long-term mortality.</p>
+<h2 id="the-minimal-design-stack">The minimal design stack</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question</th>
+<th>Example implementation class</th>
+<th>Required proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagnose</td>
+<td>What damage and risky clones are present?</td>
+<td>genomics, CNV/SV, epigenetic/functional assays, imaging</td>
+<td>assay predicts relevant risk and is feasible at intended scale</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>Which cells/tissues are eligible?</td>
+<td>exclude high-risk clones; ex vivo release criteria</td>
+<td>selection improves outcome vs untreated or indiscriminate approach</td>
+</tr>
+<tr>
+<td>Reset / repair</td>
+<td>What is being restored?</td>
+<td>partial reprogramming, gene/epigenome repair, proteostasis/mitochondrial repair</td>
+<td>durable functional restoration in old subjects</td>
+</tr>
+<tr>
+<td>Replace / clear</td>
+<td>What cannot safely be reset?</td>
+<td>cell replacement, clone clearance, senolytics, organ replacement</td>
+<td>benefit without loss of necessary cells or toxic selection</td>
+</tr>
+<tr>
+<td>Constrain</td>
+<td>How is exposure bounded?</td>
+<td>transient expression, tissue targeting, dose control</td>
+<td>retained identity and no persistent unsafe state</td>
+</tr>
+<tr>
+<td>Protect</td>
+<td>What preserves cancer control?</td>
+<td>checkpoint preservation, immune surveillance, safety circuits</td>
+<td>no increased malignancy in long follow-up</td>
+</tr>
+<tr>
+<td>Observe</td>
+<td>How are failures detected?</td>
+<td>clonal tracking, imaging, biomarkers, biopsy where appropriate</td>
+<td>early detection is sensitive and actionable</td>
+</tr>
+<tr>
+<td>Stop / remove</td>
+<td>Can harm be halted?</td>
+<td>reversible delivery, kill switches for engineered cells</td>
+<td>intervention can be stopped/cleared without catastrophic tissue loss</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="therapy-design-principle">Therapy-design principle</h2>
+<p><strong>Do not rejuvenate every available cell.</strong> Classify cells into:</p>
+<ol>
+<li><strong>Eligible to reset:</strong> adequate identity/function, no detected high-risk clonal features, reparable microenvironment.</li>
+<li><strong>Better cleared or replaced:</strong> dangerous clone, severe genomic instability, irreversible identity loss or dysfunctional niche.</li>
+<li><strong>Monitor / defer:</strong> uncertain-risk state where the assay does not support a safe decision.</li>
+</ol>
+<p>This is a research design principle, not a currently validated clinical algorithm.</p>
+<h2 id="modality-specific-implications">Modality-specific implications</h2>
+<h3 id="ex-vivo-cell-therapy">Ex vivo cell therapy</h3>
+<p>Most compatible with deep QC: source-cell selection, sequencing, functional assays, clone tracking and batch release criteria can occur before implantation. Main remaining risks are incomplete screening, culture-acquired variants, engraftment selection, immune interactions and later evolution.</p>
+<h3 id="in-vivo-gene-or-reprogramming-therapy">In vivo gene or reprogramming therapy</h3>
+<p>Most difficult setting because exhaustive single-cell QC is impossible. Prefer narrow tissue targeting, transient exposure, controllable dosage and extensive pre/post-treatment surveillance. Systemic broad reprogramming should be treated as a much higher safety bar than local therapy.</p>
+<h3 id="organ-replacementregeneration">Organ replacement/regeneration</h3>
+<p>Can bypass severely damaged cells and architecture, but does not itself repair systemic immune aging, cancer risk or damage in other organs. It belongs in a combination stack.</p>
+<h2 id="decision-gates-for-the-research-pipeline">Decision gates for the research pipeline</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Minimum condition to advance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causality</td>
+<td>intervention repairs a defined failure and restores relevant function in aged models</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>benefit is not solely a surrogate or one narrow cell type when systemic claim is made</td>
+</tr>
+<tr>
+<td>Genomic/clonal safety</td>
+<td>no concerning expansion, transformation or persistent instability under long follow-up</td>
+</tr>
+<tr>
+<td>Identity safety</td>
+<td>target tissue retains identity, architecture and physiological function</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>target coverage, dose control and repeatability are demonstrated</td>
+</tr>
+<tr>
+<td>Comparative value</td>
+<td>strategy beats safer alternatives or adds coverage to a combination</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>manufacturing, monitoring and reversibility are realistic for the intended human use</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../02-mechanisms/cancer-somatic-mosaicism-and-rejuvenation.html">Cancer, Somatic Mosaicism, and Rejuvenation</a></li>
+<li><a href="partial-reprogramming-therapies.html">Partial Reprogramming Therapies</a></li>
+<li><a href="../01-concepts/causal-damage-registry.html">Causal Damage Registry</a></li>
+<li><a href="../00-dashboard/radical-repair-matrix.html">Radical Repair Matrix</a></li>
+</ul><footer>Machine-assisted translation · <a href="https://github.com/Robopoopich/longevity/blob/main/vault/Longevity/03%20Interventions/Rejuvenation%20Safety%20Architecture.md">Original note</a></footer></main></div>
+</body></html>
