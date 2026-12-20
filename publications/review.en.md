@@ -4,6 +4,18 @@
 
 Maintaining the ability to walk, slowing a biomarker and living longer are different outcomes. Among the interventions reviewed here, physical activity has direct evidence for preserving mobility in older adults. The effect of experimental rejuvenation therapies on human lifespan remains unknown.
 
+## What is the cost of waiting for evidence?
+
+For a young healthy adult, an answer to “How many years will this drug add?” may come too late. Some benefits can be measured much sooner. Specify the outcome, the population and the time horizon.
+
+In SPRINT, adults at high cardiovascular risk without diabetes had lower all-cause mortality with more intensive blood pressure control over a median of 3.26 years. Some serious adverse events, including acute kidney injury, were more frequent. This illustrates how mortality can be compared during follow-up. It cannot tell us how many years a healthy person might gain from an experimental aging therapy. [SPRINT](https://pubmed.ncbi.nlm.nih.gov/26551272/)
+
+Torcetrapib offers a counterexample. After one year, HDL cholesterol in the treatment group had risen 72.1% from baseline. Yet the risk of death from any cause was higher than in the control group. An improvement in one marker can conceal harm through another pathway. [ILLUMINATE](https://pubmed.ncbi.nlm.nih.gov/17984165/)
+
+**How can we decide sooner?** Weigh the risk of irreversible functional loss during the wait against possible benefits, harms and available alternatives. For a person already losing mobility, preserving independent walking has value in itself. For a healthy person, a shift in an epigenetic clock leaves open the question of whether they will live independently for longer. [Review of aging biomarkers](https://pubmed.ncbi.nlm.nih.gov/43108222/)
+
+[How to assess surrogate evidence and the cost of waiting](01-concepts/how-to-read-longevity-evidence.html)
+
 ## Evidence in humans
 
 ### Physical activity and independence
