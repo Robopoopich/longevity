@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research plan · Longevity</title>
+<link rel="alternate" hreflang="ru" href="../research.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body class="review">
+<header><a class="brand" href="index.html">Longevity</a><div class="links"><a href="home.html">All topics</a><a href="review.html">Research review</a><a href="library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../research.html">Русский</a></header>
+<div class="single">
+<main><h1 id="a-year-of-research">A year of research</h1>
+<p><strong>Can early changes in plasma predict the change in median lifespan for a group of mice given an intervention the model has never seen?</strong> Start with one published study. If the evidence falls short, describe exactly which experiment would help answer the question.</p>
+<p><a href="https://github.com/Robopoopich/longevity/issues">All issues</a> · <a href="https://github.com/Robopoopich/longevity/milestones">Four milestones</a> · <a href="https://github.com/Robopoopich/longevity/issues/1">Start with the protocol</a></p>
+<p><a href="#plan">Year plan</a> · <a href="#tools">What to reuse</a> · <a href="#study">What to learn along the way</a></p>
+<h2 id="workload-for-one-person">Workload for one person</h2>
+<p>For an analyst familiar with Python and statistics, the tasks below add up to <strong>180–280 hours</strong>. A 25% allowance for domain reading and reproducing unfamiliar code brings this to <strong>225–350 hours</strong>, roughly 5–8 hours a week over 46 working weeks. Months run from the start of the project. Estimates cover study, analysis of open data and reporting. Access to restricted data and new experiments would need separate estimates.</p>
+<ul>
+<li><strong>First 8–12 hours.</strong> Define the target, investigate repeated identifiers and trace the control values. Save a short protocol before fitting a model.</li>
+<li><strong>Next 16–24 hours.</strong> Reproduce one published result. If data availability is the main risk, move issue #4 up immediately after the protocol. Keep one task active at a time.</li>
+<li><strong>After 44–68 hours on issues #1–3.</strong> Produce five predictions with errors and a simple benchmark, or document why reproduction failed. At four hours per week this stage alone takes 11–17 weeks.</li>
+</ul>
+<h2 id="checks-completed-so-far">Checks completed so far</h2>
+<p><a href="https://link.springer.com/article/10.1007/s11357-025-02028-3">Badenoch and colleagues</a> provide <a href="https://zenodo.org/records/17780311">data</a> and <a href="https://github.com/BrettonB/AgingDrugOmics/tree/b4ee05490444501fdd2b157f81a0781f07fd52f0">analysis code</a>. The file structure and label assignment have been checked. Model fitting and independent evaluation remain open.</p>
+<p>The full <code>FM.csv</code> contains 278 rows, 1,057 columns and 275 distinct <code>Mouse</code> values. Filtering by <code>Grp_Sex</code> gives 25 rows for controls in <code>M_Cont_12</code>. The intervention groups <code>M_Aca</code>, <code>M_Cana</code>, <code>M_17aE2</code>, <code>M_CR</code> and <code>M_Rapa</code> contribute 14, 15, 14, 13 and 13 rows respectively. <strong>That gives 94 rows and 93 identifiers.</strong> One identifier in <code>M_Cana</code> appears twice with different measurements. Keep those rows together in all splits pending clarification. Repeat the analysis with both excluded.</p>
+<p><a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26">The authors’ code</a> assigns each mouse in a group the same change in median lifespan from prior studies. The individual survival times cannot be recovered from those labels. All five active interventions in this comparison had previously shown benefit. The authors report a lack of plasma from interventions known to offer no lifespan extension. Even five accurate predictions would leave open whether the model can recognize lack of benefit.</p>
+<h3 id="how-to-test-the-prediction">How to test the prediction</h3>
+<ol>
+<li>Check the <a href="https://zenodo.org/records/17780311">Zenodo data</a> against code revision <code>b4ee054</code>. The MD5 checksum of <code>FM.csv</code> is <code>938390a06201130ef38d9cccd9d383ca</code>. First reproduce Step2 and Step4, recording the source of the control values.</li>
+<li>For the independent analysis, hold out an entire intervention at a time. Reserve separate controls for evaluation. Exclude indices, identifiers and group labels from predictors. Fit transformations and tune parameters within training splits only.</li>
+<li>Compare the mean of the four known interventions, ridge regression and XGBoost. For each held-out group, report the prediction relative to controls, published value, absolute error and variation across control splits. Give interventions equal weight in the average error. Permute labels at the group level as a check.</li>
+<li>Limit the search for negative examples to 24 hours. Match species, sex, age, collection time, specimen, assay platform, control and endpoint. Distinguish a small effect with a tight interval from an inconclusive estimate with a wide interval spanning zero.</li>
+</ol>
+<p><strong>When to stop.</strong> Stop tuning if the result depends on a single group or disappears with different controls. If only survival outcomes are available for ineffective interventions, report the false benefit rate as unknown. Practice the method on trial data. Resume external biological validation once compatible measurements become available.</p>
+<h2 id="one-marker-multiple-mechanisms">One marker, multiple mechanisms</h2>
+<p>Suppose processes A and B both increase marker M. One improves organ function and the other accompanies damage. An intervention may also cause harm through a third pathway that leaves M unchanged. This schematic is a thought experiment.</p>
+<pre><code class="language-text">Intervention → A → M       A → organ function → outcome
+Intervention → B → M       B → damage         → outcome
+Intervention → separate adverse pathway       → outcome
+Baseline state → M and outcome
+</code></pre>
+<p>Let the change in M equal A + B and the change in a favorable outcome equal A − B. With A = 2 and B = 0, both rise by 2. With A = 0 and B = 2, the marker still rises by 2 while the outcome falls by 2. Collecting more measurements of M alone cannot resolve the contributions in this example.</p>
+<p><strong>Separate questions.</strong> What is the total effect of the intervention? How much can be attributed to the pathway through A? Does M itself influence the outcome or simply reflect both processes? In A → M ← B, selecting on equal post-treatment values of M can induce dependence between A and B. Automatically adjusting for M can bias an estimate. Selectively blocking A also changes the question because the original intervention could act on both paths.</p>
+<p>To distinguish hypotheses, seek baseline and follow-up measurements, independent readouts for A and B, interventions that shift these paths in different proportions and follow-up of the actual endpoint. For each arrow record source, species, tissue, exposure, timing, assay, direction, uncertainty, competing explanation and an observation that would refute it. Record unmeasured harms separately.</p>
+<p>A clinical example is <a href="https://pubmed.ncbi.nlm.nih.gov/17984165/">ILLUMINATE</a>. HDL cholesterol rose in the torcetrapib arm and all-cause mortality was higher than in controls. This result alone cannot attribute the harm to the HDL increase itself.</p>
+<h2 id="plan">Year plan</h2>
+
+<h3 id="months-13-pilot-4468-h"><a href="https://github.com/Robopoopich/longevity/milestone/1">Months 1–3 · Pilot</a> · 44–68 h</h3>
+<ul>
+<li><a href="https://github.com/Robopoopich/longevity/issues/1">#1 Define the unit of analysis and lock the FM protocol</a> · 8–12 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/2">#2 Reproduce one published FM result</a> · 16–24 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/3">#3 Test transfer to unseen interventions</a> · 20–32 h</li>
+</ul>
+<h3 id="months-46-mechanisms-and-feasibility-5280-h"><a href="https://github.com/Robopoopich/longevity/milestone/2">Months 4–6 · Mechanisms and feasibility</a> · 52–80 h</h3>
+<ul>
+<li><a href="https://github.com/Robopoopich/longevity/issues/4">#4 Find compatible null or harmful interventions</a> · 16–24 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/5">#5 Map two mechanisms and one bypass pathway</a> · 24–36 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/6">#6 Decide whether to proceed, redirect or stop</a> · 12–20 h</li>
+</ul>
+<h3 id="months-79-transfer-across-studies-4472-h"><a href="https://github.com/Robopoopich/longevity/milestone/3">Months 7–9 · Transfer across studies</a> · 44–72 h</h3>
+<ul>
+<li><a href="https://github.com/Robopoopich/longevity/issues/7">#7 Practice on 26 randomized trials</a> · 20–32 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/8">#8 Run external validation or a synthetic stress test</a> · 24–40 h</li>
+</ul>
+<h3 id="months-1012-limits-and-report-4060-h"><a href="https://github.com/Robopoopich/longevity/milestone/4">Months 10–12 · Limits and report</a> · 40–60 h</h3>
+<ul>
+<li><a href="https://github.com/Robopoopich/longevity/issues/9">#9 Check missed harms and when to abstain</a> · 24–36 h</li>
+<li><a href="https://github.com/Robopoopich/longevity/issues/10">#10 Release a reproducible report and choose one next question</a> · 16–24 h</li>
+</ul>
+<h2 id="tools">What to reuse</h2>
+
+<p><strong>Pilot.</strong> <a href="https://github.com/BrettonB/AgingDrugOmics/tree/b4ee05490444501fdd2b157f81a0781f07fd52f0">AgingDrugOmics</a> (MIT code, <a href="https://zenodo.org/records/17780311">CC BY 4.0 data</a>) supplies the reference implementation. Run <a href="https://github.com/dmlc/xgboost">XGBoost</a> (Apache 2.0) with the published settings. Build the splits, label checks and group error report locally. Defer complex model tuning until transfer has been evaluated.</p>
+<p><strong>Finding comparisons.</strong> Use <a href="https://www.genomics.senescence.info/drugs/">DrugAge</a> to find lifespan studies and <a href="https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp">NIA ITP</a> for standardized mouse trials, including <a href="https://pubmed.ncbi.nlm.nih.gov/41843349/">eight negative results</a>. <a href="https://www.clockbase.org/home">ClockBase</a> helps search interventions by molecular age estimates. For each candidate, check whether early measurements and later outcomes are available for comparable groups.</p>
+<p><strong>Mechanisms.</strong> Look up target–disease links in <a href="https://platform-docs.opentargets.org/">Open Targets</a> and pathways in <a href="https://reactome.org/download-data">Reactome</a>. Use <a href="https://dagitty.net/manual-3.x.pdf">DAGitty</a> to check graphs and <a href="https://github.com/py-why/dowhy">DoWhy</a> (MIT) to state assumptions. <a href="https://github.com/scverse/decoupler">decoupler</a> (BSD-3-Clause) is useful with suitable molecular features and target sets. A database link alone cannot establish causal direction in a given tissue.</p>
+<p><strong>Later work.</strong> <a href="https://github.com/bio-learn/biolearn">Biolearn</a> (BSD) and <a href="https://github.com/lucascamillomd/pyaging">pyaging</a> (MIT) implement aging clocks. Use them as benchmarks when inputs match. <a href="https://github.com/CamDavidsonPilon/lifelines">lifelines</a> (MIT) and <a href="https://github.com/sebp/scikit-survival">scikit-survival</a> (GPL-3.0) cover survival analysis. <a href="https://github.com/ohdsi/cohortmethod">OHDSI CohortMethod</a> (Apache 2.0) is useful with access to observational cohorts in OMOP. Check code, model weights and data licenses separately before redistribution.</p>
+<h3 id="what-commercial-platforms-already-do">What commercial platforms already do</h3>
+<ul>
+<li><a href="https://www.certara.com/app/uploads/2023/01/Certara_Brochure_Simcyp-PBPK-V22-2023-final-2.pdf">Certara Simcyp</a> models drug concentrations and interactions. <a href="https://github.com/Open-Systems-Pharmacology/Suite/blob/develop/LICENSE">PK-Sim and MoBi</a> (GPL-2.0 with project clarifications) are open tools for exposure modeling. Consider this for a specific drug with measured concentrations.</li>
+<li><a href="https://www.ema.europa.eu/en/documents/regulatory-procedural-guideline/qualification-opinion-prognostic-covariate-adjustment-procovatm_en.pdf">Unlearn PROCOVA</a> uses outcome predictions for statistical adjustment in randomized trials. Study its approach to prognostic model evaluation and prespecifying the analysis.</li>
+<li><a href="https://pharma.ai/pandaomics/help">Insilico Medicine PandaOmics</a> helps prioritize biological targets. For a single mechanism, begin with open resources and primary studies.</li>
+</ul>
+<p>The pilot assumes no commercial subscriptions. The main gap is comparable measurements across interventions with different outcomes. A commercial platform alone cannot fill that gap.</p>
+<h2 id="study">What to learn along the way</h2>
+
+<ol>
+<li><strong>Measurements and transfer.</strong> Read <a href="https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/other-metabolomics-materials/lc-gc-ms-data-acquisition-and-data-processing/">EMBL-EBI materials</a> on mass spectrometry data processing and <a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn on grouped splits</a>. List potential lab and computational sources of leakage in FM.</li>
+<li><strong>Post-treatment causal diagrams.</strong> Use the <a href="https://dagitty.net/manual-3.x.pdf">DAGitty manual</a> and <a href="https://reactome.org/documentation/userguide/pathway-browser">Reactome browser</a>. Draw two diagrams for one marker and check which adjustments each question permits.</li>
+<li><strong>Surrogate endpoints.</strong> Study <a href="https://pubmed.ncbi.nlm.nih.gov/19826362/">validation across trials</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/21590703/">conditions under which a surrogate may mislead</a>. With <code>colorectal</code> from the <a href="https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31">Surrogate R package</a>, hold out each of 26 trials in turn. Compare the association of individual response with survival against the association of <strong>treatment effects</strong> on both endpoints across trials. Account for uncertainty in effect estimates with a <a href="https://www.pymc.io/projects/examples/en/stable/generalized_linear_models/multilevel_modeling.html">hierarchical model</a>. This oncology example tests the method.</li>
+<li><strong>Censoring and harm.</strong> Review <a href="https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html">survival model evaluation</a> and the <a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure">ClinicalTrials.gov data structure</a>. For one study, list observation windows, denominators, losses to follow-up and unmeasured outcomes. If offspring development was never followed, the risk remains unknown.</li>
+</ol>
+<h2 id="outside-the-first-year">Outside the first year</h2>
+<p><a href="https://www.cdc.gov/nchs/linked-data/mortality-files/">NHANES linked mortality data</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/40963019/">Delphi-2M</a> are starting points for a separate risk and disease trajectory project. Personal drug effect predictions, a whole-body model and a general molecular data platform would each require a separate project. This year’s deliverable is a reproducible test of one question, including negative results and criteria for declining to predict. This research plan cannot guide treatment selection.</p><footer><a href="https://github.com/Robopoopich/longevity">Source on GitHub</a></footer></main></div>
+</body></html>

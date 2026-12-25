@@ -248,6 +248,9 @@ def main():
                                                    'Search articles, books, guidance and trial records'))
         body += card('home.html', overview, label('Механизмы старения, виды животных и исследования у людей',
                                                   'Mechanisms of aging, animal models and human studies'))
+        body += card('research.html', label('План исследований', 'Research plan'),
+                     label('Как проверить прогноз по биомаркерам за год. Задачи, инструменты и материалы',
+                           'A year of testing biomarker predictions. Tasks, tools and reading'))
         body += '</div><div class="notice">' + label(
             'Изменение биомаркера само по себе не доказывает продления жизни. Учитывайте, кого изучали, что измеряли и как долго наблюдали.',
             'Biomarker changes alone cannot establish longer life. Check the population, outcome and follow-up period.') + '</div>'
@@ -261,8 +264,9 @@ def main():
             body += '</div>'
         render('index.html', brand, body)
 
-        review_text = (ROOT / 'publications' / f'review.{language}.md').read_text(encoding='utf-8')
-        render('review.html', review, md.reset().convert(review_text), kind='review')
+        for article_name, title in [('review', review), ('research', label('План исследований', 'Research plan'))]:
+            article = (ROOT / 'publications' / f'{article_name}.{language}.md').read_text(encoding='utf-8')
+            render(f'{article_name}.html', title, md.reset().convert(article), kind='review')
         render('library.html', library, library_page(label, '../' if english else ''), kind='library')
 
     (out / 'assets').mkdir(exist_ok=True)
@@ -272,7 +276,7 @@ def main():
         for name in ['assets/library.js', 'publications/catalog.json']:
             (out / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / name, out / name)
-    print(f'Built {len(pages) + 3} pages per language at {out}')
+    print(f'Built {len(pages) + 4} pages per language at {out}')
 
 
 def library_page(label, prefix):

@@ -7,6 +7,7 @@ An evidence-aware knowledge base on the biology of aging, interventions, species
 [Robopoopich/longevity](https://github.com/Robopoopich/longevity) is the primary repository for all updates. The current edition lives on `main`.
 
 - [Published site](https://robopoopich.github.io/longevity/)
+- Research plan in [Russian](https://robopoopich.github.io/longevity/research.html) and [English](https://robopoopich.github.io/longevity/en/research.html) · [Milestones](https://github.com/Robopoopich/longevity/milestones) · [First task](https://github.com/Robopoopich/longevity/issues/1)
 - [Aging Dashboard](https://robopoopich.github.io/longevity/00-dashboard/aging-dashboard.html)
 - [Markdown source](vault/Longevity/Home.md)
 
@@ -17,6 +18,8 @@ Edit the Markdown in `vault/Longevity/`. Keep private notes and local Obsidian s
 The Russian site uses the original page paths. English pages live under [en/](https://robopoopich.github.io/longevity/en/). Each page links to its counterpart. The notes use an edited, machine-assisted translation dictionary in `translations/ru.json` and `translations/en.json`. Keys are the original text fragments, including punctuation. Preserve identifiers, units, uncertainty and negations. New fragments without a translation keep their source wording, so check both editions when a note changes.
 
 The [evidence review](https://robopoopich.github.io/longevity/review.html) has two separately written Markdown files under `publications/`. Keep its citations and dates aligned across languages.
+
+The research plan lives in [research.ru.md](publications/research.ru.md) and [research.en.md](publications/research.en.md). Update both versions together. Track progress in GitHub Issues and link completed tasks to reproducible results.
 
 ## Library
 
