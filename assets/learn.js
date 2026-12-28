@@ -12,13 +12,15 @@ function update() {
         : `Sessions completed · ${n} of ${boxes.length}`;
 }
 lessons.forEach((lesson, i) => {
-    const key = "longevity.biology.v1." + i;
+    const step = lesson.dataset.step || String(i + 1);
+    // Keep progress for the original six lessons when adding lab sessions.
+    const key = "longevity.biology.v1." + (/^\d+$/.test(step) ? Number(step) - 1 : step);
     const label = document.createElement("label");
     const box = document.createElement("input");
     box.type = "checkbox";
     box.style.cssText = "display:inline-block;width:18px;height:18px;vertical-align:middle;margin:0 8px 0 0;accent-color:#ada4ff";
     label.style.cssText = "cursor:pointer;display:inline-block;font-size:15px;padding:8px 0";
-    label.append(box, russian ? `Занятие ${i+1} пройдено` : `Session ${i+1} complete`);
+    label.append(box, russian ? `Занятие ${step} пройдено` : `Session ${step} complete`);
     lesson.after(label);
     boxes.push(box);
     try { box.checked = localStorage.getItem(key) === "1"; } catch {}

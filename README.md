@@ -8,7 +8,7 @@ An evidence-aware knowledge base on the biology of aging, interventions, species
 
 - [Published site](https://robopoopich.github.io/longevity/)
 - Research plan in [Russian](https://robopoopich.github.io/longevity/research.html) and [English](https://robopoopich.github.io/longevity/en/research.html) · [Milestones](https://github.com/Robopoopich/longevity/milestones) · [First task](https://github.com/Robopoopich/longevity/issues/1)
-- Biology for analysts in [Russian](https://robopoopich.github.io/longevity/learn.html) and [English](https://robopoopich.github.io/longevity/en/learn.html) · [Lesson sources](publications/)
+- Biology for analysts in [Russian](https://robopoopich.github.io/longevity/learn.html) and [English](https://robopoopich.github.io/longevity/en/learn.html) · [Lesson sources](publications/) · [FM practice notebook](publications/fm_workbook.ipynb)
 - [Aging Dashboard](https://robopoopich.github.io/longevity/00-dashboard/aging-dashboard.html)
 - [Markdown source](vault/Longevity/Home.md)
 

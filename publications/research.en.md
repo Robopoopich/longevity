@@ -96,7 +96,7 @@ The pilot assumes no commercial subscriptions. The main gap is comparable measur
 
 <h2 id="study">What to learn along the way</h2>
 
-[Biology for analysts in six sessions](learn.html) · Start the pilot after 90 minutes, then explore mechanisms and aging.
+[Biology for analysts](learn.html) · Three hours to prepare for the protocol, including the first half of the [AgingDrugOmics lab](learn.html#pilot). Finish with a [readiness check](learn.html#ready).
 
 1. **Measurements and transfer.** Read [EMBL-EBI materials](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/other-metabolomics-materials/lc-gc-ms-data-acquisition-and-data-processing/) on mass spectrometry data processing and [scikit-learn on grouped splits](https://scikit-learn.org/stable/modules/cross_validation.html). List potential lab and computational sources of leakage in FM.
 2. **Post-treatment causal diagrams.** Use the [DAGitty manual](https://dagitty.net/manual-3.x.pdf) and [Reactome browser](https://reactome.org/documentation/userguide/pathway-browser). Draw two diagrams for one marker and check which adjustments each question permits.

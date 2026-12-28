@@ -7,17 +7,23 @@
 </head><body class="review">
 <header><a class="brand" href="index.html">Longevity</a><div class="links"><a href="home.html">All topics</a><a href="review.html">Research review</a><a href="library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../learn.html">Русский</a></header>
 <div class="single">
-<main><h1 id="biology-for-analysts-in-six-sessions">Biology for analysts in six sessions</h1>
-<p><a href="research.html">Research plan</a> · <a href="#start">First 90 minutes</a> · <a href="#next">Mechanisms and aging</a> · <a href="#later">Later topics</a></p>
-<p><strong>The first three sessions prepare you to open a mouse metabolomics table and explain the measurement, comparison and source of the longevity prediction.</strong> Then start <a href="https://github.com/Robopoopich/longevity/issues/1">issue #1</a>. Save the next three sessions for the biological interpretation.</p>
-<p>Set aside 30 minutes per session. Spend 15 minutes on the material, 10 on a figure or dataset and 5 testing yourself from memory. These are study budgets, not video lengths. Move on when you can answer the question.</p>
-<h2 id="start">Day 1 · What does a number in the table mean?</h2>
+<main><h1 id="biology-for-analysts-from-plasma-to-prediction">Biology for analysts · From plasma to prediction</h1>
+<p><a href="research.html">Research plan</a> · <a href="#start">Introduction</a> · <a href="#pilot">FM lab</a> · <a href="#ready">Readiness check</a> · <a href="#next">Mechanisms</a> · <a href="#later">Next modules</a></p>
+<p><strong>First question.</strong> Can mouse plasma measurements reveal an effect of an intervention withheld during training? Trace the positive prediction for the rapamycin group in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">AgingDrugOmics</a>. Then test magnitude and transfer across interventions. Distinguishing benefit from lack of benefit requires comparable negative examples.</p>
+<h3 id="how-to-study">How to study</h3>
+<ul>
+<li><strong>Protocol <a href="https://github.com/Robopoopich/longevity/issues/1">#1</a> · 3 hours.</strong> Sessions 1–3 at 30 minutes each, then A and B at 45 minutes each. Describe samples, measurements and labels.</li>
+<li><strong>Reproduction <a href="https://github.com/Robopoopich/longevity/issues/2">#2</a> and independent evaluation <a href="https://github.com/Robopoopich/longevity/issues/3">#3</a> · another 90 minutes.</strong> Sessions C and D. Trace one published intervention result and design an independent test.</li>
+<li><strong>Interpretation · another 90 minutes.</strong> Sessions 4–6 bring the core course to 6 hours. Continue as issues #4–10 come up.</li>
+</ul>
+<p>These estimates cover learning. The full pilot including analysis and reporting still takes an estimated 44–68 hours. Reserve half of each session for practice. Already finished the original six sessions? Go directly to the <a href="#pilot">lab</a>.</p>
+<h2 id="start">Introduction · What does a number in the table mean?</h2>
 
 <h3 id="1-from-cells-to-metabolites">1. From cells to metabolites</h3>
 <p><strong>Watch.</strong> Review <a href="https://www.yourgenome.org/theme/what-is-a-cell/">What is a cell?</a> and watch <a href="https://www.yourgenome.org/theme/from-dna-to-protein/">From DNA to protein</a> on YourGenome. Follow the journey from the nucleus to a ribosome. Two optional animations in Russian cover <a href="https://postnauka.org/animate/88765">cells</a> and <a href="https://postnauka.org/animate/79372">proteins</a>.</p>
 <p><strong>Remember.</strong> A cell transcribes a stretch of DNA into RNA. A ribosome reads messenger RNA to assemble a protein from amino acids. Many proteins act as enzymes that speed up chemical reactions. Small molecules involved in metabolism are called metabolites. Alanine is both an amino acid and a metabolite.</p>
 <p><strong>Try it.</strong> Draw “gene → RNA → enzyme → reaction → amount of a substance in plasma”. Mark what the <code>Alanine</code> column captures. What might have changed if its signal increased?</p>
-<details><summary>Check · Can alanine reveal the activity of one enzyme?</summary>
+<details data-step="1"><summary>Check · Can alanine reveal the activity of one enzyme?</summary>
 <p>A single measurement is insufficient. Production may have increased, use may have fallen or transport between tissues and blood may have changed. Plasma alone cannot locate the tissue responsible.</p>
 </details>
 
@@ -43,53 +49,123 @@ ctrl, rapa = values(&quot;M_Cont_12&quot;), values(&quot;M_Rapa&quot;)
 delta = median(rapa) - median(ctrl)
 print(len(ctrl), len(rapa), round(delta, 3), round(2**delta, 3))
 </code></pre>
-<details><summary>Check · How do you read the difference in medians?</summary>
+<details data-step="2"><summary>Check · How do you read the difference in medians?</summary>
 <p>For Zenodo record 17780311 the output is <code>25 13 0.029 1.021</code>. The difference on the log₂ scale corresponds to about 2.1% higher median signal in M_Rapa. This descriptive comparison gives no units of mmol/L, uncertainty estimate or evidence of benefit. Check the file version, filters and scale if your result differs.</p>
 </details>
 
 <h3 id="3-what-the-model-predicts">3. What the model predicts</h3>
 <p><strong>Read.</strong> Compare <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">Figure 2</a> with <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26">lines 18–26 of the original code</a>. Find where the five interventions are assigned percentage changes in median lifespan. Distinguish <code>Lifespan_Increased2</code> from the numerical regression target.</p>
 <p><strong>Try it.</strong> Classify the columns by role. Set aside the row index, <code>Mouse</code>, <code>Sex</code>, <code>Grp</code>, <code>Grp_Sex</code> and <code>Lifespan_Increased2</code>. Write one sentence explaining what you test when you exclude all <code>M_Rapa</code> rows from training.</p>
-<details><summary>Check · Do the 13 M_Rapa rows give 13 independent lifespan measurements?</summary>
+<details data-step="3"><summary>Check · Do the 13 M_Rapa rows give 13 independent lifespan measurements?</summary>
 <p>The 13 samples have different measurements but share a historical intervention effect. Holding out all M_Rapa rows tests transfer to a different intervention. The label cannot recover individual survival times. Trace the source of control values separately.</p>
 </details>
 
-<p><strong>Start the pilot.</strong> Fill out four lines for the <a href="https://github.com/Robopoopich/longevity/issues/1">FM protocol</a>. Leave gaps where evidence is missing.</p>
+<p><strong>Draft the protocol.</strong> Fill out four lines for the <a href="https://github.com/Robopoopich/longevity/issues/1">FM protocol</a>. Leave gaps where evidence is missing.</p>
 <pre><code class="language-text">Specimen and observation unit —
 Feature, assay and scale —
 Target source and evaluation unit —
 Alternative explanations for the group difference —
 </code></pre>
-<h2 id="next">Day 2 · From signal to mechanism</h2>
+<h2 id="pilot">AgingDrugOmics lab · Four 45-minute sessions</h2>
+
+<p><a href="https://github.com/Robopoopich/longevity/blob/main/publications/fm_workbook.ipynb">Open the workbook</a> · <a href="https://raw.githubusercontent.com/Robopoopich/longevity/main/publications/fm_workbook.ipynb">Download .ipynb</a></p>
+<p>Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows text, save it with the .ipynb extension. No extra packages required. The cells read three public files online. Predict each result before running the cell. The checks below also give reference values.</p>
+<h3 id="a-what-changes-in-the-body">A. What changes in the body?</h3>
+<p><strong>Start with physiology.</strong> Read just the insulin explanation at <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance">NIDDK</a>. After a meal, carbohydrates are broken down and glucose is absorbed in the intestine. The pancreas releases insulin. It helps muscle and fat take up glucose and reduces liver glucose production. The kidneys return filtered glucose to the bloodstream. One plasma measurement reflects several processes.</p>
+<p><strong>Read five entries in the <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26">code</a>.</strong> The numbers are assigned historical percentage changes in male median lifespan. These cannot rank treatment efficacy in humans.</p>
+<ul>
+<li><strong>M_Aca · 22.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/30688027/">Acarbose</a> slows digestion of some carbohydrates in the gut. Sampling time relative to food matters.</li>
+<li><strong>M_Cana · 14.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/32990681/">Canagliflozin</a> reduces renal glucose reabsorption. Glucose measures improved in both sexes of mice, while lifespan benefit was seen in males.</li>
+<li><strong>M_Rapa · 23.</strong> <a href="https://www.ibiology.org/cell-biology/target-rapamycin/">Rapamycin</a> affects TOR signaling, which regulates growth and metabolism. Plasma does not measure activity in every organ directly.</li>
+<li><strong>M_17aE2 · 12.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/33788371/">17α-estradiol</a> is a hormonal intervention. Check sex and starting age across studies.</li>
+<li><strong>M_CR · 32.</strong> The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">study</a> includes calorie restriction, a change in diet. Control M_Cont_12 starts with label 0.</li>
+</ul>
+<p><strong>Exercise.</strong> Suppose glucose falls by the same amount with Aca and Cana. Which additional measurement could distinguish the mechanisms? In cell 2 compare alanine across all five groups. Do five positive labels imply a shared direction?</p>
+<details data-step="A"><summary>Check · Same level, different mechanisms</summary>
+<p>Consider post-meal glucose trajectories and urinary glucose loss. The median alanine signal ratio to control is about 1.021 for Rapa and 0.876 for Aca. There is no common sign. A given pool size can coexist with both high or both low rates of production and consumption.</p>
+</details>
+
+<h3 id="b-what-the-instrument-detects-and-what-the-csv-omits">B. What the instrument detects and what the CSV omits</h3>
+<p><strong>Reconstruct the experiment.</strong> Search the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">paper</a> for <em>4 months</em>, <em>12-month-old</em> and <em>Datasets</em>. In the main UM-HET3 mouse comparison, interventions began at 4 months and plasma was collected at 12. This is a comparison across groups after eight months of exposure. Individual changes from baseline would require paired pre-intervention samples.</p>
+<p><strong>From sample to feature.</strong> Plasma is the liquid portion of blood. Chromatography separates a mixture over time. A mass spectrometer detects ions by mass-to-charge ratio. Peak height or area depends on amount and instrument response. Absolute concentrations require calibration. An annotation may identify a compound or suggest only a class. FM includes MSI confidence levels 1–3. Review <a href="https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/">measurement quality</a> and the <a href="https://pubmed.ncbi.nlm.nih.gov/30758187/">SERRF abstract</a>.</p>
+<p><strong>Exercise.</strong> Count samples and IDs in cell 1. Sort sex, group, repeated ID, time of last meal, run order and batch into “checkable in file” and “requires metadata”. How does a technical quality control differ from the mouse control group?</p>
+<details data-step="B"><summary>Check · Ready for protocol #1?</summary>
+<p>94 rows, 93 IDs. Keep the repeated M_Cana ID together in each split and repeat without these rows. Meal timing and run order are unavailable in FM.csv. A pooled quality control helps track instrument drift. Control mice provide a biological comparison. If a batch contains all and only one group, treatment and batch effects may be inseparable.</p>
+</details>
+
+<h3 id="c-where-the-rapamycin-number-comes-from">C. Where the rapamycin number comes from</h3>
+<p><strong>Trace one result.</strong> Open <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153">Step2</a>, <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105">Step4</a> and the <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx">results</a> at revision b4ee054. Use cells 3–5 to distinguish three quantities.</p>
+<ol>
+<li>Holding out all 13 M_Rapa rows leaves 81 rows from four interventions and controls. The 23% label comes from earlier studies. The other four active labels average 20%.</li>
+<li>Filter the <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/XGBoost_Analysis_10k_20i_details_fig1_Control_Results.xlsx">Step2 workbook</a> to FM and M_Cont_12. There are 25 control IDs × 20 iterations. The median of 500 Prediction values is <strong>6.20347075</strong>. These are predictions, not observed survival benefits.</li>
+<li>The <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOO.ipynb">saved Step4 notebook</a> and output workbook use <strong>6.10968637</strong> for controls. The M_Rapa median prediction is 11.34048138. Tx_Control is the difference of <strong>5.230795 percentage points</strong>.</li>
+</ol>
+<p><strong>Exercise.</strong> Compare direction and magnitude to the historical label. Locate the control value before and after fitting in <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L165">the function</a>.</p>
+<details data-step="C"><summary>Check · Why would changing only the subtraction fail?</summary>
+<p>The direction matches. A contrast of 5.23 is much smaller than the label of 23. Step4 replaces training targets for controls with the control median and then subtracts it from predictions. The input file and saved output imply different medians for unknown reasons. Record both scenarios and compare after refitting. This discrepancy alone does not invalidate the paper.</p>
+</details>
+
+<h3 id="d-how-to-test-a-novel-intervention">D. How to test a novel intervention</h3>
+<p><strong>Separate two tasks.</strong> For <a href="https://github.com/Robopoopich/longevity/issues/2">#2</a> retain the original rules and <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Package_Info/pythonStep4_environment.txt">package versions</a> and store new outputs separately. For <a href="https://github.com/Robopoopich/longevity/issues/3">#3</a> prespecify an independent evaluation. Read only <a href="https://scikit-learn.org/stable/modules/cross_validation.html#leave-one-group-out">Leave One Group Out</a>.</p>
+<p><strong>Exercise.</strong> Find the generated Mouse_ID in <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L68-L104">feature selection</a>. Is it excluded from predictor_vars? What happens if rows are ordered by intervention? Plan a comparison changing one condition at a time.</p>
+<details data-step="D"><summary>Check · What needs to stay hidden?</summary>
+<p>This version generates Mouse_ID from row position and omits it from the exclusion list. The magnitude of any leakage is unknown. Compare with and without the ID. Then reserve evaluation controls, recompute control values without the held-out intervention using training data alone and fit all available transformations within training. Upstream processing cannot be independently verified from FM alone. Compare all five groups against the mean of four known interventions and a linear model.</p>
+</details>
+
+<h2 id="ready">Readiness check · Without hints</h2>
+
+<p>Use <strong>M_Cana</strong> instead of M_Rapa. In ten minutes explain the site of action, why glucose and longevity can diverge, where the label comes from, which rows must stay together and which value to compare with control. Check cells 1 and 5.</p>
+<p><strong>Reference.</strong> Kidney, 15 rows with one repeated ID, a group label of 14% and a published contrast of about 11.91 percentage points. If you can explain each number and suggest an alternative explanation for the signal, start reproduction. Review A and B for biological questions or C and D for the numerical ones.</p>
+<h2 id="next">Interpretation · From signal to mechanism</h2>
 
 <h3 id="4-how-one-signal-can-trigger-several-responses">4. How one signal can trigger several responses</h3>
 <p><strong>Watch one.</strong> Choose <a href="https://www.youtube.com/watch?v=-dbRterutHY">Intro to Cell Signaling</a> by Amoeba Sisters or <a href="https://postnauka.org/video/37117">intracellular signaling on PostNauka</a> in Russian. Stop when you can identify the signaling molecule, receptor, internal signal transmission and cellular response.</p>
 <p><strong>Try it.</strong> Draw two paths from a single intervention. Have one change production and the other consumption. Add a path to health that bypasses the marker. Compare your diagram with the <a href="research.html#mechanisms">worked example</a>.</p>
-<details><summary>Check · What would help distinguish the explanations?</summary>
+<details data-step="4"><summary>Check · What would help distinguish the explanations?</summary>
 <p>Propose a separate readout for each path and specify tissue and time. For example, estimate production and consumption separately. The same concentration can recur at different rates of both processes.</p>
 </details>
 
 <h3 id="5-one-pathway-in-aging-research">5. One pathway in aging research</h3>
 <p><strong>Watch.</strong> Use just <strong>11:24–13:40</strong> of Michael Hall’s <a href="https://www.ibiology.org/cell-biology/target-rapamycin/">The Story of TOR</a>. A transcript is available. Open <a href="https://reactome.org/content/detail/R-HSA-9639288">amino acid regulation of mTORC1</a> in Reactome. For help, take only <em>What is Reactome?</em> and <em>Searching Reactome</em> from <a href="https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/">Reactome Quick Tour</a>.</p>
 <p><strong>Try it.</strong> Write down the input signal, what TOR regulates and the outcome shown in the lecture. Compare these with the abstract of a <a href="https://pubmed.ncbi.nlm.nih.gov/19587680/">mouse rapamycin study</a>. Which species appear in the three sources?</p>
-<details><summary>Check · What carries across sources?</summary>
+<details data-step="5"><summary>Check · What carries across sources?</summary>
 <p>The lecture illustrates cell size in fruit flies. The Reactome pathway refers to humans. The mouse study measures survival. A shared mechanism suggests a hypothesis but provides no numerical estimate of the human effect.</p>
 </details>
 
 <h3 id="6-when-detecting-exposure-fails-to-predict-benefit">6. When detecting exposure fails to predict benefit</h3>
 <p><strong>Read.</strong> Open just the abstract of <a href="https://pubmed.ncbi.nlm.nih.gov/36599349/">Hallmarks of Aging</a>. Locate deregulated nutrient sensing and disabled macroautophagy, a disruption of the cellular recycling process. Skip memorizing the entire list. An optional Russian introduction is <a href="https://postnauka.org/video/155226">What is aging?</a> by Vadim Gladyshev.</p>
 <p><strong>Try it.</strong> Find the transfer from males to females in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">Figure 3 and the accompanying text</a>. Compare <code>Cana</code> and <code>Rapa</code>. For each, record the metabolite prediction and the prior female survival results.</p>
-<details><summary>Check · In which direction did the model err?</summary>
+<details data-step="6"><summary>Check · In which direction did the model err?</summary>
 <p>The authors report that the male-trained metabolite model predicted benefit for Cana in females where earlier evidence did not show lifespan extension. For Rapa it missed a known benefit. This motivates testing dependence on sex and intervention. Two cases cannot establish error rates.</p>
 </details>
 
-<h2 id="later">Materials for later tasks</h2>
+<h2 id="later">Next modules · One hour each</h2>
 
-<ul>
-<li><strong>Before <a href="https://github.com/Robopoopich/longevity/issues/5">#5</a> · 20 minutes.</strong> Read the first paragraphs on <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics">drug concentrations over time</a> and <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics">effects on the body</a>. Sketch concentration and response over time and explain a possible delay.</li>
-<li><strong>Before <a href="https://github.com/Robopoopich/longevity/issues/7">#7</a> · 20 minutes.</strong> Find the <a href="https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development">FDA definition of surrogate endpoints</a> and read the <a href="https://pubmed.ncbi.nlm.nih.gov/19826362/">abstract on validation across trials</a>. Explain why predicting an individual outcome and predicting treatment effects across trials require different data.</li>
-<li><strong>Before <a href="https://github.com/Robopoopich/longevity/issues/9">#9</a> · 15 minutes.</strong> Find <code>adverseEventsModule</code> in the <a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure">ClinicalTrials.gov data structure</a>. List observation window, participants at risk and participants affected. Distinguish zero events from missing observation.</li>
-</ul>
+<p>Spend 20 minutes on links and 40 applying them to a paper or graph. This is foundational preparation for the remaining tasks. Go deeper where uncertainty changes the design or interpretation.</p>
+<h3 id="7-negative-examples-and-tissues-4">7. Negative examples and tissues · <a href="https://github.com/Robopoopich/longevity/issues/4">#4</a></h3>
+<p>Review <a href="https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp">NIA ITP</a> and the abstract of a <a href="https://pubmed.ncbi.nlm.nih.gov/41843349/">study with no detected extension</a>. Compare species, strain, sex, starting age, specimen, timing, platform and outcome against FM. Record data availability for one candidate.</p>
+<details data-step="7"><summary>Check your understanding</summary>
+<p>Explain why liver samples cannot simply be labeled as negatives for a plasma model. If only survival results exist, the inputs are missing. A wide interval around zero remains inconclusive.</p>
+</details>
+
+<h3 id="8-from-biochemistry-to-a-causal-diagram-5-and-6">8. From biochemistry to a causal diagram · <a href="https://github.com/Robopoopich/longevity/issues/5">#5</a> and <a href="https://github.com/Robopoopich/longevity/issues/6">#6</a></h3>
+<p>Read the opening paragraphs on <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics">pharmacokinetics</a> and <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics">pharmacodynamics</a>. Draw “intervention → tissue concentration → target → response → outcome”. Add one adverse path bypassing the marker. Compare to the <a href="research.html#mechanisms">worked example</a>.</p>
+<details data-step="8"><summary>Check your understanding</summary>
+<p>Mark each arrow with an observation or hypothesis. Choose a measurement to distinguish competing diagrams. For additional features, review <a href="https://medlineplus.gov/triglycerides.html">triglycerides</a> and the first section of <a href="https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/">proteomics</a>. A peptide fragment does not directly measure protein activity.</p>
+</details>
+
+<h3 id="9-surrogates-and-transfer-7-and-8">9. Surrogates and transfer · <a href="https://github.com/Robopoopich/longevity/issues/7">#7</a> and <a href="https://github.com/Robopoopich/longevity/issues/8">#8</a></h3>
+<p>Read the <a href="https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development">FDA definition of surrogate endpoints</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19826362/">abstract on validation across trials</a>. Find the coding of trial, treatment, early response and survival in the <a href="https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31">colorectal documentation</a>.</p>
+<details data-step="9"><summary>Check your understanding</summary>
+<p>Sketch a plot with one point per patient, then a plot with one point per trial showing treatment effects on two endpoints. Explain why the second requires holding out a whole trial. Specify when to abstain for a new mechanism of action.</p>
+</details>
+
+<h3 id="10-survival-harm-and-limits-9-and-10">10. Survival, harm and limits · <a href="https://github.com/Robopoopich/longevity/issues/9">#9</a> and <a href="https://github.com/Robopoopich/longevity/issues/10">#10</a></h3>
+<p>Read the introduction to <a href="https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html">survival model evaluation</a> and locate <code>adverseEventsModule</code> in the <a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure">ClinicalTrials.gov data structure</a>. Record follow-up, denominator, events and losses for one study. Explain how to represent someone lost before an event.</p>
+<details data-step="10"><summary>Check your understanding</summary>
+<p>Distinguish no harm observed during follow-up, inadequate follow-up and unmeasured outcomes. Separate the observed signal, prediction for another group and claims the data cannot support in the final report.</p>
+</details>
+
 <p><strong>What to skip.</strong> Python and familiar regression methods suffice for the first experiment. Revisit deep learning when you have a specific model to benchmark and sufficient independent data. Revisit differential equations when you need time dynamics. Even with a ready-made solver, check units, initial conditions and agreement with measurements.</p>
 <p><a href="research.html">Research plan</a> · <a href="https://zenodo.org/records/17780311">Data source and license</a></p><script type="module" src="../assets/learn.js"></script><footer><a href="https://github.com/Robopoopich/longevity">Source on GitHub</a></footer></main></div>
 </body></html>
