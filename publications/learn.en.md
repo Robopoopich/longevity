@@ -1,21 +1,21 @@
 # Biology for analysts · From plasma to prediction
 
-[Research plan](research.html) · [Course map](#map) · [Dubynin review](#dubynin) · [FM lab](#pilot) · [Readiness check](#ready) · [Mechanisms](#next) · [Next modules](#later)
+[Research plan](research.html) · [Course map](#map) · [Dubynin review](#dubynin) · [Reading the data](#files) · [Glossary](#terms) · [Lab](#pilot) · [Readiness check](#ready) · [Mechanisms](#next) · [Next modules](#later)
 
-**Why take this course?** Suppose ten interventions are available but only two can enter a long follow-up study. Could early blood measurements help select the strongest candidates? Before trusting a model with that choice, test it where outcomes are known. In [AgingDrugOmics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) we work with mice and group outcomes from earlier studies.
+**Why take this course?** An intervention is a change introduced in an experiment, such as a drug or diet. Suppose ten interventions are available but only two can enter a long follow-up study. Could early blood measurements help select the strongest candidates? Before trusting a model with that choice, test it where outcomes are known. In [AgingDrugOmics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) we work with mice and group outcomes from earlier studies.
 
 <h2 id="map">The big picture · From a drug effect to a decision</h2>
 
-**One case throughout.** Canagliflozin affects renal glucose reabsorption. In a [mouse study](https://pubmed.ncbi.nlm.nih.gov/32990681/), glucose measures improved in both sexes. Lifespan extension was observed in males. What would we have learned if we had measured only glucose?
+**One case throughout.** Canagliflozin (Cana in the data) reduces renal glucose reabsorption. This means the kidneys return less of this sugar to the blood after filtering it. In a [mouse study](https://pubmed.ncbi.nlm.nih.gov/32990681/), glucose measures improved in both sexes. Lifespan extension was observed in males. What would we have learned if we had measured only glucose?
 
 <div class="card-grid">
-<a class="card" href="#start">1 · What do we measure?<small>Cell → tissue → plasma → instrument signal. Interpret a single column.</small></a>
-<a class="card" href="#pilot">2 · What do we predict?<small>Plasma profile → model → group prediction. Compare with a historical label.</small></a>
+<a class="card" href="#start">1 · What do we measure?<small>From cells and tissues to plasma, the liquid part of blood. Interpret a single column.</small></a>
+<a class="card" href="#pilot">2 · What do we predict?<small>Blood measurements → group prediction. Compare with earlier studies.</small></a>
 <a class="card" href="#next">3 · Where does prediction fail?<small>Different sex or mechanism → different outcome relationship. Find missing pathways.</small></a>
 <a class="card" href="#later">4 · Which decision is justified?<small>New evidence → benefit and harm assessment → further testing or abstention.</small></a>
 </div>
 
-**How the levels connect.** After a meal, glucose enters the blood through the intestine. Rising glucose stimulates pancreatic insulin release. Muscles adjust uptake, the liver changes its release of glucose and the kidneys return part of the filtered glucose to blood. Such [feedback regulation](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance) can keep a measurement within a narrow range while organ activity changes.
+**How the levels connect.** After a meal, glucose enters the blood through the intestine. Rising glucose stimulates release of insulin, a hormone that signals cells to change how they use glucose. Muscles adjust uptake, the liver changes its release of glucose and the kidneys return part of the filtered glucose to blood. Such [feedback regulation](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance) can keep a measurement within a narrow range while organ activity changes.
 
 The path branches. On one branch we can measure plasma molecules. On another, organ function, diseases and adverse effects develop over time. These branches can intersect. The course asks when the first can predict the second.
 
@@ -23,7 +23,7 @@ The path branches. On one branch we can measure plasma molecules. On another, or
 
 ### How to study
 
-- **Protocol [#1](https://github.com/Robopoopich/longevity/issues/1) · 3 hours.** Sessions 1–3 at 30 minutes each, then A and B at 45 minutes each. Describe samples, measurements and labels.
+- **Protocol [#1](https://github.com/Robopoopich/longevity/issues/1) · 3 hours.** Sessions 1–3 at 30 minutes each, then A and B at 45 minutes each. Describe samples, measurements and labels (the values the model learns to predict).
 - **Reproduction [#2](https://github.com/Robopoopich/longevity/issues/2) and independent evaluation [#3](https://github.com/Robopoopich/longevity/issues/3) · another 90 minutes.** Sessions C and D. Trace one published intervention result and design an independent test.
 - **Interpretation · another 90 minutes.** Sessions 4–6 bring the core course to 6 hours. Sessions 7–10 add about four hours as issues #4–10 come up.
 
@@ -33,7 +33,7 @@ These estimates cover learning. The full pilot including analysis and reporting 
 
 ### 1. From cells to metabolites
 
-**Purpose.** Distinguish alanine from the proteins involved in its metabolism. This will help you choose a second measurement to test a mechanism when one concentration leaves several explanations open. [Review enzymes](#enzymes).
+**Purpose.** Alanine is an amino acid, a building block of proteins. Distinguish it from the proteins involved in its metabolism. This will help you choose a second measurement to test a mechanism when one concentration leaves several explanations open. [Review enzymes](#enzymes).
 
 **Watch.** Review [What is a cell?](https://www.yourgenome.org/theme/what-is-a-cell/) and watch [From DNA to protein](https://www.yourgenome.org/theme/from-dna-to-protein/) on YourGenome. Follow the journey from the nucleus to a ribosome. Two optional animations in Russian cover [cells](https://postnauka.org/animate/88765) and [proteins](https://postnauka.org/animate/79372).
 
@@ -45,18 +45,37 @@ These estimates cover learning. The full pilot including analysis and reporting 
 <p>A single measurement is insufficient. Production may have increased, use may have fallen or transport between tissues and blood may have changed. Plasma alone cannot locate the tissue responsible.</p>
 </details>
 
-### 2. How plasma becomes a CSV
+<h3 id="2-how-plasma-becomes-a-csv">2. From plasma measurements to a data table</h3>
+
+<p id="files"><strong>How to read the filename FM.csv</strong></p>
+
+- <strong>FM</strong> is the study’s name for its <em>filtered metabolite</em> dataset. It includes measurements with at least a proposed identity or class.
+- <strong>.csv</strong> is the file extension. [CSV](https://www.rfc-editor.org/rfc/rfc4180) stands for <em>comma-separated values</em>. It is a plain-text format for tables. This file uses commas between fields and a decimal point in numbers.
+
+Here are three columns with illustrative values.
+
+```text
+Mouse,Grp_Sex,Alanine
+demo1,M_Cont_12,23.20
+demo2,M_Rapa,23.23
+```
+
+The first row contains column names. Each following row represents a sample. The fictional row `demo2` contains a mouse identifier (`Mouse`), sex and group (`Grp_Sex`) and an alanine signal (`Alanine`). A spreadsheet displays these in separate cells.
+
+**Group codes.** `M` means male and `F` female. `M_Cont_12` identifies 12-month-old male controls, the comparison group. `M_Rapa` identifies males in the rapamycin group. [All group codes](#groups).
 
 **Purpose.** Trace a sample to a number. The protocol needs to specify which columns can be compared and what units the difference carries. [Review blood composition](#plasma).
 
-**Read selectively.** Open four short pages of the free, one-hour [EMBL-EBI metabolomics course](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/) in order.
+**Read selectively.** Metabolomics studies many small molecules in a sample together. Open four short pages of the free, one-hour [EMBL-EBI metabolomics course](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/) in order.
 
 1. [Metabolic reactions](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/the-metabolome-and-metabolic-reactions/) shows how one reaction supplies the next.
 2. [Design experiment](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/design-experiment/) covers sample differences that may distort comparisons.
 3. [Mass spectrometry](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/mass-spectrometry/) explains what the instrument detects. Stop after the first diagram and its explanation.
-4. [Data processing](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/data-processing/) explains the conversion to a feature table. Skip NMR and instrument engineering for now.
+4. [Data processing](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/data-processing/) explains the conversion to features, measurements used as model inputs. Skip nuclear magnetic resonance (NMR) and instrument engineering for now.
 
-**Try it.** Search [Badenoch et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) for *Datasets* and *SERRF*. Download just [FM.csv from Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) into the directory containing your Python script. FM stands for *filtered metabolite*. The authors selected features with annotations at different confidence levels, normalized the signal and applied log₂. Avoid a second log transformation.
+**Try it.** Search [Badenoch et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) for *Datasets* and *SERRF*. Download just [FM.csv from Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) into the directory containing your Python script. SERRF uses quality controls to reduce technical variation. The authors then applied a base-two logarithm (log₂). A difference of one unit on this scale means a twofold difference in signals. Avoid a second log transformation.
+
+In the code, `csv` is a Python module for reading and writing these files. `DictReader` lets you access values by column name. `median` calculates the median.
 
 ```python
 from csv import DictReader
@@ -81,6 +100,8 @@ print(len(ctrl), len(rapa), round(delta, 3), round(2**delta, 3))
 
 **Purpose.** Identify whose outcome the label describes. This determines how many independent examples there are and whether an individual mouse outcome can be predicted.
 
+**Separate three roles.** A feature is a model input. A label supplies the known training target. A prediction is a model output. Here the historical label is the percentage change in group median lifespan relative to controls in earlier research.
+
 **Read.** Compare [Figure 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) with [lines 18–26 of the original code](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26). Find where the five interventions are assigned percentage changes in median lifespan. Distinguish `Lifespan_Increased2` from the numerical regression target.
 
 **Try it.** Classify the columns by role. Set aside the row index, `Mouse`, `Sex`, `Grp`, `Grp_Sex` and `Lifespan_Increased2`. Write one sentence explaining what you test when you exclude all `M_Rapa` rows from training.
@@ -104,7 +125,7 @@ Alternative explanations for the group difference —
 
 [Open the workbook](https://github.com/Robopoopich/longevity/blob/main/publications/fm_workbook.ipynb) · [Download .ipynb](https://raw.githubusercontent.com/Robopoopich/longevity/main/publications/fm_workbook.ipynb)
 
-Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows text, save it with the .ipynb extension. No extra packages required. The cells read three public files online. Predict each result before running the cell. The checks below also give reference values.
+An `.ipynb` file is a notebook with text and executable blocks called cells. Open it in Jupyter or VS Code and select Python 3.10+ to run the code. If your browser shows text, save it with the .ipynb extension. No extra packages required. The cells read three public files online. Predict each result before running the cell. The checks below also give reference values.
 
 ### A. What changes in the body?
 
@@ -116,7 +137,7 @@ Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows tex
 
 - **M_Aca · 22.** [Acarbose](https://pubmed.ncbi.nlm.nih.gov/30688027/) slows digestion of some carbohydrates in the gut. Sampling time relative to food matters.
 - **M_Cana · 14.** [Canagliflozin](https://pubmed.ncbi.nlm.nih.gov/32990681/) reduces renal glucose reabsorption. Glucose measures improved in both sexes of mice, while lifespan benefit was seen in males.
-- **M_Rapa · 23.** [Rapamycin](https://www.ibiology.org/cell-biology/target-rapamycin/) affects TOR signaling, which regulates growth and metabolism. Plasma does not measure activity in every organ directly.
+- **M_Rapa · 23.** [Rapamycin](https://www.ibiology.org/cell-biology/target-rapamycin/) affects TOR (target of rapamycin), a protein involved in signaling that regulates growth and metabolism. Plasma does not measure activity in every organ directly.
 - **M_17aE2 · 12.** [17α-estradiol](https://pubmed.ncbi.nlm.nih.gov/33788371/) is a hormonal intervention. Check sex and starting age across studies.
 - **M_CR · 32.** The [study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) includes calorie restriction, a change in diet. Control M_Cont_12 starts with label 0.
 
@@ -126,15 +147,17 @@ Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows tex
 <p>Consider post-meal glucose trajectories and urinary glucose loss. The median alanine signal ratio to control is about 1.021 for Rapa and 0.876 for Aca. There is no common sign. A given pool size can coexist with both high or both low rates of production and consumption.</p>
 </details>
 
-### B. What the instrument detects and what the CSV omits
+<h3 id="b-what-the-instrument-detects-and-what-the-csv-omits">B. What the instrument detects and what the table omits</h3>
 
 **Purpose.** Separate animal differences from instrument batch differences. Decide which comparisons are usable and which metadata you would need to request.
 
-**Reconstruct the experiment.** Search the [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) for *4 months*, *12-month-old* and *Datasets*. In the main UM-HET3 mouse comparison, interventions began at 4 months and plasma was collected at 12. This is a comparison across groups after eight months of exposure. Individual changes from baseline would require paired pre-intervention samples.
+**Reconstruct the experiment.** Search the [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) for *4 months*, *12-month-old* and *Datasets*. In the main comparison using genetically diverse [UM-HET3 mice](https://www.informatics.jax.org/strain/MGI%3A6314390), interventions began at 4 months and plasma was collected at 12. This is a comparison across groups after eight months of exposure. Individual changes from baseline would require paired pre-intervention samples.
 
-**From sample to feature.** Plasma is the liquid portion of blood. Chromatography separates a mixture over time. A mass spectrometer detects ions by mass-to-charge ratio. Peak height or area depends on amount and instrument response. Absolute concentrations require calibration. An annotation may identify a compound or suggest only a class. FM includes MSI confidence levels 1–3. Review [measurement quality](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/) and the [SERRF abstract](https://pubmed.ncbi.nlm.nih.gov/30758187/).
+**From sample to feature.** Plasma is the liquid portion of blood. Chromatography separates a mixture over time. A mass spectrometer detects ions (charged particles) by mass-to-charge ratio. Peak height or area depends on amount and instrument response. Calibration relates the signal to known concentrations.
 
-**Exercise.** Count samples and IDs in cell 1. Sort sex, group, repeated ID, time of last meal, run order and batch into “checkable in file” and “requires metadata”. How does a technical quality control differ from the mouse control group?
+**Which substance is it?** An annotation assigns an identity or class to a signal. FM includes three [Metabolomics Standards Initiative (MSI) levels](https://pmc.ncbi.nlm.nih.gov/articles/PMC4349186/). Level 1 uses a reference standard, level 2 suggests a compound and level 3 suggests only a class. Review [measurement quality](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/) and the [SERRF abstract](https://pubmed.ncbi.nlm.nih.gov/30758187/).
+
+**Exercise.** Count samples and identifiers (IDs) in cell 1. Metadata describe how samples were collected and processed. Sort sex, group, repeated ID, time of last meal, run order and batch into “checkable in file” and “requires metadata”. How does a technical quality control differ from the mouse control group?
 
 <details data-step="B"><summary>Check · Ready for protocol #1?</summary>
 <p>94 rows, 93 IDs. Keep the repeated M_Cana ID together in each split and repeat without these rows. Meal timing and run order are unavailable in FM.csv. A pooled quality control helps track instrument drift. Control mice provide a biological comparison. If a batch contains all and only one group, treatment and batch effects may be inseparable.</p>
@@ -144,11 +167,11 @@ Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows tex
 
 **Purpose.** Trace a prediction by hand. If your result differs from the publication, you will be able to check each step from assigning targets to subtracting the control.
 
-**Trace one result.** Open [Step2](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153), [Step4](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105) and the [results](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx) at revision b4ee054. Use cells 3–5 to distinguish three quantities.
+**Trace one result.** Step2 and Step4 refer to stages of the analysis. The second generates control predictions. The fourth holds out each group in turn for prediction. Open [Step2](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153), [Step4](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105) and the [results](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx) at revision b4ee054. Use cells 3–5 to distinguish three quantities.
 
 1. Holding out all 13 M_Rapa rows leaves 81 rows from four interventions and controls. The 23% label comes from earlier studies. The other four active labels average 20%.
 2. Filter the [Step2 workbook](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/XGBoost_Analysis_10k_20i_details_fig1_Control_Results.xlsx) to FM and M_Cont_12. There are 25 control IDs × 20 iterations. The median of 500 Prediction values is **6.20347075**. These are predictions, not observed survival benefits.
-3. The [saved Step4 notebook](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOO.ipynb) and output workbook use **6.10968637** for controls. The M_Rapa median prediction is 11.34048138. Tx_Control is the difference of **5.230795 percentage points**.
+3. The [saved Step4 notebook](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOO.ipynb) and output workbook use **6.10968637** for controls. The M_Rapa median prediction is 11.34048138. The contrast to control (Tx_Control) is the difference of **5.230795 percentage points**.
 
 **Exercise.** Compare direction and magnitude to the historical label. Locate the control value before and after fitting in [the function](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L165).
 
@@ -165,7 +188,7 @@ Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows tex
 **Exercise.** Find the generated Mouse_ID in [feature selection](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L68-L104). Is it excluded from predictor_vars? What happens if rows are ordered by intervention? Plan a comparison changing one condition at a time.
 
 <details data-step="D"><summary>Check · What needs to stay hidden?</summary>
-<p>This version generates Mouse_ID from row position and omits it from the exclusion list. The magnitude of any leakage is unknown. Compare with and without the ID. Then reserve evaluation controls, recompute control values without the held-out intervention using training data alone and fit all available transformations within training. Upstream processing cannot be independently verified from FM alone. Compare all five groups against the mean of four known interventions and a linear model.</p>
+<p>This version generates Mouse_ID from row position and omits it from the exclusion list. This might give the model unintended clues from row order, a form of data leakage. Its impact is unknown. Compare with and without the ID. Then reserve evaluation controls, recompute control values without the held-out intervention using training data alone and fit all available transformations within training. Upstream processing cannot be independently verified from FM alone. Compare all five groups against the mean of four known interventions and a linear model.</p>
 </details>
 
 <h2 id="ready">Readiness check · Without hints</h2>
@@ -180,7 +203,7 @@ Use **M_Cana** instead of M_Rapa. In ten minutes explain the site of action, why
 
 ### 4. How one signal can trigger several responses
 
-**Purpose.** Ask whether an intervention can affect a marker and health along separate paths. Use the answer to list other measurements that could reveal missed harms. [Review receptors](#receptors).
+**Purpose.** A biomarker is a measurable indicator of a biological process, such as blood glucose. Ask whether a treatment can affect the marker and health along separate paths. Use the answer to list other measurements that could reveal missed harms. [Review receptors](#receptors).
 
 **Watch one.** Choose [Intro to Cell Signaling](https://www.youtube.com/watch?v=-dbRterutHY) by Amoeba Sisters or [intracellular signaling on PostNauka](https://postnauka.org/video/37117) in Russian. Stop when you can identify the signaling molecule, receptor, internal signal transmission and cellular response.
 
@@ -192,9 +215,9 @@ Use **M_Cana** instead of M_Rapa. In ten minutes explain the site of action, why
 
 ### 5. One pathway in aging research
 
-**Purpose.** Separate the energy available to a cell from the regulation of growth. Watch for the step from measuring cell size to hypothesizing longer survival. [Review ATP](#energy).
+**Purpose.** Separate the energy available to a cell from the regulation of growth. Watch for the step from measuring cell size to hypothesizing longer survival. ATP (adenosine triphosphate) transfers energy for cellular processes. [Review ATP](#energy).
 
-**Watch.** Use just **11:24–13:40** of Michael Hall’s [The Story of TOR](https://www.ibiology.org/cell-biology/target-rapamycin/). A transcript is available. Open [amino acid regulation of mTORC1](https://reactome.org/content/detail/R-HSA-9639288) in Reactome. For help, take only *What is Reactome?* and *Searching Reactome* from [Reactome Quick Tour](https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/).
+**Watch.** Use just **11:24–13:40** of Michael Hall’s [The Story of TOR](https://www.ibiology.org/cell-biology/target-rapamycin/). A transcript is available. mTORC1 is a group of proteins that includes mTOR and responds to nutrient availability. Open [amino acid regulation of mTORC1](https://reactome.org/content/detail/R-HSA-9639288) in Reactome. For help, take only *What is Reactome?* and *Searching Reactome* from [Reactome Quick Tour](https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/).
 
 **Try it.** Write down the input signal, what TOR regulates and the outcome shown in the lecture. Compare these with the abstract of a [mouse rapamycin study](https://pubmed.ncbi.nlm.nih.gov/19587680/). Which species appear in the three sources?
 
@@ -224,7 +247,7 @@ Spend 20 minutes on links and 40 applying them to a paper or graph. This is foun
 
 **Purpose.** To estimate how often the model signals benefit where none was detected, first establish whether comparable examples exist.
 
-Review [NIA ITP](https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp) and the abstract of a [study with no detected extension](https://pubmed.ncbi.nlm.nih.gov/41843349/). Compare species, strain, sex, starting age, specimen, timing, platform and outcome against FM. Record data availability for one candidate.
+Review the National Institute on Aging Interventions Testing Program ([NIA ITP](https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp)) and the abstract of a [study with no detected extension](https://pubmed.ncbi.nlm.nih.gov/41843349/). Compare species, strain, sex, starting age, specimen, timing, platform and outcome against FM. Record data availability for one candidate.
 
 <details data-step="7"><summary>Check your understanding</summary>
 <p>Explain why liver samples cannot simply be labeled as negatives for a plasma model. If only survival results exist, the inputs are missing. A wide interval around zero remains inconclusive.</p>
@@ -234,7 +257,7 @@ Review [NIA ITP](https://www.jax.org/research-and-faculty/research-centers/aging
 
 **Purpose.** Turn a high-ranking feature into a testable hypothesis. For a triglyceride, review [lipid functions](#lipids) and propose two ways its level could change.
 
-Read the opening paragraphs on [pharmacokinetics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics) and [pharmacodynamics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics). Draw “intervention → tissue concentration → target → response → outcome”. Add one adverse path bypassing the marker. Compare to the [worked example](research.html#mechanisms).
+Pharmacokinetics describes drug concentrations over time. Pharmacodynamics describes the body’s response to the drug. The target is what the drug interacts with, such as a protein. Read the opening paragraphs on [pharmacokinetics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics) and [pharmacodynamics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics). Draw “intervention → tissue concentration → target → response → outcome”. Add one adverse path bypassing the marker. Compare to the [worked example](research.html#mechanisms).
 
 <details data-step="8"><summary>Check your understanding</summary>
 <p>Mark each arrow with an observation or hypothesis. Choose a measurement to distinguish competing diagrams. For additional features, review <a href="https://medlineplus.gov/triglycerides.html">triglycerides</a> and the first section of <a href="https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/">proteomics</a>. A peptide fragment does not directly measure protein activity.</p>
@@ -244,7 +267,7 @@ Read the opening paragraphs on [pharmacokinetics](https://www.msdmanuals.com/pro
 
 **Purpose.** Decide when an early measurement can predict a later outcome in a new trial. This is the key question if we want to shorten the wait for evidence.
 
-Read the [FDA definition of surrogate endpoints](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development) and [abstract on validation across trials](https://pubmed.ncbi.nlm.nih.gov/19826362/). Find the coding of trial, treatment, early response and survival in the [colorectal documentation](https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31).
+A surrogate endpoint stands in for a clinical outcome and needs evidence in its intended setting. Read the [FDA definition of surrogate endpoints](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development) and [abstract on validation across trials](https://pubmed.ncbi.nlm.nih.gov/19826362/). Find the coding of trial, treatment, early response and survival in the [colorectal documentation](https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31).
 
 <details data-step="9"><summary>Check your understanding</summary>
 <p>Sketch a plot with one point per patient, then a plot with one point per trial showing treatment effects on two endpoints. Explain why the second requires holding out a whole trial. Specify when to abstain for a new mechanism of action.</p>
@@ -300,3 +323,34 @@ These optional Russian resources are from Moscow State University’s Teach-in c
 [Course map](#map) · [FM lab](#pilot) · [Readiness check](#ready)
 
 [Research plan](research.html) · [Data source and license](https://zenodo.org/records/17780311)
+
+<h2 id="terms">Course glossary</h2>
+
+[Formats and CSV example](#files) · [Group codes](#groups) · [Plasma measurements](#assay) · [Model results](#outputs)
+
+**Files.** In `FM.csv`, FM names the filtered metabolite dataset and .csv identifies the table format. An `.xlsx` file is an Excel workbook that may contain several sheets. An `.ipynb` file is a Jupyter notebook made up of text and code cells.
+
+<h3 id="groups">Group codes and columns</h3>
+
+- `Mouse` identifies the mouse in the input file. `Mouse_ID` is a separate identifier that Step4 can create from row position. Check duplicates with the original `Mouse`.
+- `Sex` is sex, `Grp` is group and `Grp_Sex` combines them. The prefix `M` means male, `F` female. `Cont_12` identifies controls at 12 months.
+- `Aca` means acarbose, `Cana` canagliflozin, `Rapa` rapamycin, `17aE2` 17α-estradiol and `CR` calorie restriction.
+- `Alanine` is an amino acid. `Xanthine` is another metabolite. Their columns contain processed signals.
+
+<h3 id="assay">Biology and plasma measurements</h3>
+
+- **Plasma** is the liquid portion of blood. A **metabolite** is a small molecule involved in metabolism. **Metabolomics** studies many such molecules together.
+- An **enzyme** speeds up a reaction, a **receptor** detects a signal and a **transporter** helps move a substance, for example across a cell membrane.
+- A **biomarker** indicates a biological process. An **outcome** is the result of interest, such as lifespan. A **surrogate endpoint** stands in for a directly measured clinical outcome.
+- **TOR** helps regulate cell growth. **mTORC1** is one protein complex containing mTOR. **ATP** carries energy for cellular processes.
+- **MSI** refers to the Metabolomics Standards Initiative. Here levels 1–3 indicate confidence in compound identification. **SERRF** (Systematic Error Removal Using Random Forest) reduces systematic measurement variation.
+- A **technical control** helps assess measurement stability. The **control group** supplies a biological comparison. A **control prediction** is a number computed by the model.
+
+<h3 id="outputs">Reading the model results</h3>
+
+- A **feature** is an input such as the alanine signal. A **label** supplies the target for learning. `Lifespan_Increased2` is a categorical field in the source table. `median_lifespan_increase` is a numeric group label assigned in code.
+- `Prediction` is a single prediction. `Median_Prediction` is the group median prediction. `Median_Control_Value` is the control reference.
+- `Tx_Control` is the contrast, equal to `Median_Prediction − Median_Control_Value`. For 11% and 6% the difference is 5 percentage points.
+- **Transfer** is the ability to predict for new groups. **Data leakage** gives the model clues that would be unavailable in real use.
+
+[Back to the course map](#map) · [Lab](#pilot) · [Readiness check](#ready)

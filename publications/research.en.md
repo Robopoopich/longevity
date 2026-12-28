@@ -18,6 +18,8 @@ For an analyst familiar with Python and statistics, the tasks below add up to **
 
 [Badenoch and colleagues](https://link.springer.com/article/10.1007/s11357-025-02028-3) provide [data](https://zenodo.org/records/17780311) and [analysis code](https://github.com/BrettonB/AgingDrugOmics/tree/b4ee05490444501fdd2b157f81a0781f07fd52f0). The file structure and label assignment have been checked. Model fitting and independent evaluation remain open.
 
+In [FM.csv](learn.html#files), FM names the filtered metabolite dataset and CSV (comma-separated values) is the plain-text table format. [Column names and group codes](learn.html#groups).
+
 The full `FM.csv` contains 278 rows, 1,057 columns and 275 distinct `Mouse` values. Filtering by `Grp_Sex` gives 25 rows for controls in `M_Cont_12`. The intervention groups `M_Aca`, `M_Cana`, `M_17aE2`, `M_CR` and `M_Rapa` contribute 14, 15, 14, 13 and 13 rows respectively. **That gives 94 rows and 93 identifiers.** One identifier in `M_Cana` appears twice with different measurements. Keep those rows together in all splits pending clarification. Repeat the analysis with both excluded.
 
 [The authors’ code](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26) assigns each mouse in a group the same change in median lifespan from prior studies. The individual survival times cannot be recovered from those labels. All five active interventions in this comparison had previously shown benefit. The authors report a lack of plasma from interventions known to offer no lifespan extension. Even five accurate predictions would leave open whether the model can recognize lack of benefit.
