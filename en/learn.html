@@ -8,18 +8,34 @@
 <header><a class="brand" href="index.html">Longevity</a><div class="links"><a href="home.html">All topics</a><a href="review.html">Research review</a><a href="library.html">Library</a></div><a class="switch" lang="ru" hreflang="ru" href="../learn.html">Русский</a></header>
 <div class="single">
 <main><h1 id="biology-for-analysts-from-plasma-to-prediction">Biology for analysts · From plasma to prediction</h1>
-<p><a href="research.html">Research plan</a> · <a href="#start">Introduction</a> · <a href="#pilot">FM lab</a> · <a href="#ready">Readiness check</a> · <a href="#next">Mechanisms</a> · <a href="#later">Next modules</a></p>
-<p><strong>First question.</strong> Can mouse plasma measurements reveal an effect of an intervention withheld during training? Trace the positive prediction for the rapamycin group in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">AgingDrugOmics</a>. Then test magnitude and transfer across interventions. Distinguishing benefit from lack of benefit requires comparable negative examples.</p>
+<p><a href="research.html">Research plan</a> · <a href="#map">Course map</a> · <a href="#dubynin">Dubynin review</a> · <a href="#pilot">FM lab</a> · <a href="#ready">Readiness check</a> · <a href="#next">Mechanisms</a> · <a href="#later">Next modules</a></p>
+<p><strong>Why take this course?</strong> Suppose ten interventions are available but only two can enter a long follow-up study. Could early blood measurements help select the strongest candidates? Before trusting a model with that choice, test it where outcomes are known. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">AgingDrugOmics</a> we work with mice and group outcomes from earlier studies.</p>
+<h2 id="map">The big picture · From a drug effect to a decision</h2>
+
+<p><strong>One case throughout.</strong> Canagliflozin affects renal glucose reabsorption. In a <a href="https://pubmed.ncbi.nlm.nih.gov/32990681/">mouse study</a>, glucose measures improved in both sexes. Lifespan extension was observed in males. What would we have learned if we had measured only glucose?</p>
+<div class="card-grid">
+<a class="card" href="#start">1 · What do we measure?<small>Cell → tissue → plasma → instrument signal. Interpret a single column.</small></a>
+<a class="card" href="#pilot">2 · What do we predict?<small>Plasma profile → model → group prediction. Compare with a historical label.</small></a>
+<a class="card" href="#next">3 · Where does prediction fail?<small>Different sex or mechanism → different outcome relationship. Find missing pathways.</small></a>
+<a class="card" href="#later">4 · Which decision is justified?<small>New evidence → benefit and harm assessment → further testing or abstention.</small></a>
+</div>
+
+<p><strong>How the levels connect.</strong> After a meal, glucose enters the blood through the intestine. Rising glucose stimulates pancreatic insulin release. Muscles adjust uptake, the liver changes its release of glucose and the kidneys return part of the filtered glucose to blood. Such <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance">feedback regulation</a> can keep a measurement within a narrow range while organ activity changes.</p>
+<p>The path branches. On one branch we can measure plasma molecules. On another, organ function, diseases and adverse effects develop over time. These branches can intersect. The course asks when the first can predict the second.</p>
+<blockquote>
+<p><strong>Keep one running case note on Cana.</strong> Fill in four lines as you go, covering the measurement, mechanism, prediction and a test that could refute it. Compare with the <a href="#synthesis">worked example</a> at the end. Use <a href="#dubynin">Dubynin’s lectures</a> for optional review in Russian.</p>
+</blockquote>
 <h3 id="how-to-study">How to study</h3>
 <ul>
 <li><strong>Protocol <a href="https://github.com/Robopoopich/longevity/issues/1">#1</a> · 3 hours.</strong> Sessions 1–3 at 30 minutes each, then A and B at 45 minutes each. Describe samples, measurements and labels.</li>
 <li><strong>Reproduction <a href="https://github.com/Robopoopich/longevity/issues/2">#2</a> and independent evaluation <a href="https://github.com/Robopoopich/longevity/issues/3">#3</a> · another 90 minutes.</strong> Sessions C and D. Trace one published intervention result and design an independent test.</li>
-<li><strong>Interpretation · another 90 minutes.</strong> Sessions 4–6 bring the core course to 6 hours. Continue as issues #4–10 come up.</li>
+<li><strong>Interpretation · another 90 minutes.</strong> Sessions 4–6 bring the core course to 6 hours. Sessions 7–10 add about four hours as issues #4–10 come up.</li>
 </ul>
 <p>These estimates cover learning. The full pilot including analysis and reporting still takes an estimated 44–68 hours. Reserve half of each session for practice. Already finished the original six sessions? Go directly to the <a href="#pilot">lab</a>.</p>
 <h2 id="start">Introduction · What does a number in the table mean?</h2>
 
 <h3 id="1-from-cells-to-metabolites">1. From cells to metabolites</h3>
+<p><strong>Purpose.</strong> Distinguish alanine from the proteins involved in its metabolism. This will help you choose a second measurement to test a mechanism when one concentration leaves several explanations open. <a href="#enzymes">Review enzymes</a>.</p>
 <p><strong>Watch.</strong> Review <a href="https://www.yourgenome.org/theme/what-is-a-cell/">What is a cell?</a> and watch <a href="https://www.yourgenome.org/theme/from-dna-to-protein/">From DNA to protein</a> on YourGenome. Follow the journey from the nucleus to a ribosome. Two optional animations in Russian cover <a href="https://postnauka.org/animate/88765">cells</a> and <a href="https://postnauka.org/animate/79372">proteins</a>.</p>
 <p><strong>Remember.</strong> A cell transcribes a stretch of DNA into RNA. A ribosome reads messenger RNA to assemble a protein from amino acids. Many proteins act as enzymes that speed up chemical reactions. Small molecules involved in metabolism are called metabolites. Alanine is both an amino acid and a metabolite.</p>
 <p><strong>Try it.</strong> Draw “gene → RNA → enzyme → reaction → amount of a substance in plasma”. Mark what the <code>Alanine</code> column captures. What might have changed if its signal increased?</p>
@@ -28,6 +44,7 @@
 </details>
 
 <h3 id="2-how-plasma-becomes-a-csv">2. How plasma becomes a CSV</h3>
+<p><strong>Purpose.</strong> Trace a sample to a number. The protocol needs to specify which columns can be compared and what units the difference carries. <a href="#plasma">Review blood composition</a>.</p>
 <p><strong>Read selectively.</strong> Open four short pages of the free, one-hour <a href="https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/">EMBL-EBI metabolomics course</a> in order.</p>
 <ol>
 <li><a href="https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/the-metabolome-and-metabolic-reactions/">Metabolic reactions</a> shows how one reaction supplies the next.</li>
@@ -54,6 +71,7 @@ print(len(ctrl), len(rapa), round(delta, 3), round(2**delta, 3))
 </details>
 
 <h3 id="3-what-the-model-predicts">3. What the model predicts</h3>
+<p><strong>Purpose.</strong> Identify whose outcome the label describes. This determines how many independent examples there are and whether an individual mouse outcome can be predicted.</p>
 <p><strong>Read.</strong> Compare <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">Figure 2</a> with <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26">lines 18–26 of the original code</a>. Find where the five interventions are assigned percentage changes in median lifespan. Distinguish <code>Lifespan_Increased2</code> from the numerical regression target.</p>
 <p><strong>Try it.</strong> Classify the columns by role. Set aside the row index, <code>Mouse</code>, <code>Sex</code>, <code>Grp</code>, <code>Grp_Sex</code> and <code>Lifespan_Increased2</code>. Write one sentence explaining what you test when you exclude all <code>M_Rapa</code> rows from training.</p>
 <details data-step="3"><summary>Check · Do the 13 M_Rapa rows give 13 independent lifespan measurements?</summary>
@@ -66,11 +84,13 @@ Feature, assay and scale —
 Target source and evaluation unit —
 Alternative explanations for the group difference —
 </code></pre>
+<p><strong>Cana note · Measurement.</strong> Record what was sampled per mouse and what came from previous group studies. Underline the number that cannot be assigned as an individual outcome.</p>
 <h2 id="pilot">AgingDrugOmics lab · Four 45-minute sessions</h2>
 
 <p><a href="https://github.com/Robopoopich/longevity/blob/main/publications/fm_workbook.ipynb">Open the workbook</a> · <a href="https://raw.githubusercontent.com/Robopoopich/longevity/main/publications/fm_workbook.ipynb">Download .ipynb</a></p>
 <p>Open in Jupyter or VS Code with a Python 3.10+ kernel. If your browser shows text, save it with the .ipynb extension. No extra packages required. The cells read three public files online. Predict each result before running the cell. The checks below also give reference values.</p>
 <h3 id="a-what-changes-in-the-body">A. What changes in the body?</h3>
+<p><strong>Purpose.</strong> Find two explanations for one blood reading. Use them to pick a measurement that can distinguish <a href="#gut">intestinal</a>, <a href="#renal">renal</a> and <a href="#insulin">hormonal</a> effects.</p>
 <p><strong>Start with physiology.</strong> Read just the insulin explanation at <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance">NIDDK</a>. After a meal, carbohydrates are broken down and glucose is absorbed in the intestine. The pancreas releases insulin. It helps muscle and fat take up glucose and reduces liver glucose production. The kidneys return filtered glucose to the bloodstream. One plasma measurement reflects several processes.</p>
 <p><strong>Read five entries in the <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26">code</a>.</strong> The numbers are assigned historical percentage changes in male median lifespan. These cannot rank treatment efficacy in humans.</p>
 <ul>
@@ -86,6 +106,7 @@ Alternative explanations for the group difference —
 </details>
 
 <h3 id="b-what-the-instrument-detects-and-what-the-csv-omits">B. What the instrument detects and what the CSV omits</h3>
+<p><strong>Purpose.</strong> Separate animal differences from instrument batch differences. Decide which comparisons are usable and which metadata you would need to request.</p>
 <p><strong>Reconstruct the experiment.</strong> Search the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">paper</a> for <em>4 months</em>, <em>12-month-old</em> and <em>Datasets</em>. In the main UM-HET3 mouse comparison, interventions began at 4 months and plasma was collected at 12. This is a comparison across groups after eight months of exposure. Individual changes from baseline would require paired pre-intervention samples.</p>
 <p><strong>From sample to feature.</strong> Plasma is the liquid portion of blood. Chromatography separates a mixture over time. A mass spectrometer detects ions by mass-to-charge ratio. Peak height or area depends on amount and instrument response. Absolute concentrations require calibration. An annotation may identify a compound or suggest only a class. FM includes MSI confidence levels 1–3. Review <a href="https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/">measurement quality</a> and the <a href="https://pubmed.ncbi.nlm.nih.gov/30758187/">SERRF abstract</a>.</p>
 <p><strong>Exercise.</strong> Count samples and IDs in cell 1. Sort sex, group, repeated ID, time of last meal, run order and batch into “checkable in file” and “requires metadata”. How does a technical quality control differ from the mouse control group?</p>
@@ -94,6 +115,7 @@ Alternative explanations for the group difference —
 </details>
 
 <h3 id="c-where-the-rapamycin-number-comes-from">C. Where the rapamycin number comes from</h3>
+<p><strong>Purpose.</strong> Trace a prediction by hand. If your result differs from the publication, you will be able to check each step from assigning targets to subtracting the control.</p>
 <p><strong>Trace one result.</strong> Open <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153">Step2</a>, <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105">Step4</a> and the <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx">results</a> at revision b4ee054. Use cells 3–5 to distinguish three quantities.</p>
 <ol>
 <li>Holding out all 13 M_Rapa rows leaves 81 rows from four interventions and controls. The 23% label comes from earlier studies. The other four active labels average 20%.</li>
@@ -106,6 +128,7 @@ Alternative explanations for the group difference —
 </details>
 
 <h3 id="d-how-to-test-a-novel-intervention">D. How to test a novel intervention</h3>
+<p><strong>Purpose.</strong> Recreate the point at which a new intervention has no known outcome. This tests whether the forecast could help prioritize candidates for a subsequent experiment.</p>
 <p><strong>Separate two tasks.</strong> For <a href="https://github.com/Robopoopich/longevity/issues/2">#2</a> retain the original rules and <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Package_Info/pythonStep4_environment.txt">package versions</a> and store new outputs separately. For <a href="https://github.com/Robopoopich/longevity/issues/3">#3</a> prespecify an independent evaluation. Read only <a href="https://scikit-learn.org/stable/modules/cross_validation.html#leave-one-group-out">Leave One Group Out</a>.</p>
 <p><strong>Exercise.</strong> Find the generated Mouse_ID in <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L68-L104">feature selection</a>. Is it excluded from predictor_vars? What happens if rows are ordered by intervention? Plan a comparison changing one condition at a time.</p>
 <details data-step="D"><summary>Check · What needs to stay hidden?</summary>
@@ -116,9 +139,11 @@ Alternative explanations for the group difference —
 
 <p>Use <strong>M_Cana</strong> instead of M_Rapa. In ten minutes explain the site of action, why glucose and longevity can diverge, where the label comes from, which rows must stay together and which value to compare with control. Check cells 1 and 5.</p>
 <p><strong>Reference.</strong> Kidney, 15 rows with one repeated ID, a group label of 14% and a published contrast of about 11.91 percentage points. If you can explain each number and suggest an alternative explanation for the signal, start reproduction. Review A and B for biological questions or C and D for the numerical ones.</p>
+<p><strong>Cana note · Mechanism and prediction.</strong> Draw one arrow for the drug’s effect in the kidney. Write the label and control contrast alongside it. Which number was the model meant to predict?</p>
 <h2 id="next">Interpretation · From signal to mechanism</h2>
 
 <h3 id="4-how-one-signal-can-trigger-several-responses">4. How one signal can trigger several responses</h3>
+<p><strong>Purpose.</strong> Ask whether an intervention can affect a marker and health along separate paths. Use the answer to list other measurements that could reveal missed harms. <a href="#receptors">Review receptors</a>.</p>
 <p><strong>Watch one.</strong> Choose <a href="https://www.youtube.com/watch?v=-dbRterutHY">Intro to Cell Signaling</a> by Amoeba Sisters or <a href="https://postnauka.org/video/37117">intracellular signaling on PostNauka</a> in Russian. Stop when you can identify the signaling molecule, receptor, internal signal transmission and cellular response.</p>
 <p><strong>Try it.</strong> Draw two paths from a single intervention. Have one change production and the other consumption. Add a path to health that bypasses the marker. Compare your diagram with the <a href="research.html#mechanisms">worked example</a>.</p>
 <details data-step="4"><summary>Check · What would help distinguish the explanations?</summary>
@@ -126,6 +151,7 @@ Alternative explanations for the group difference —
 </details>
 
 <h3 id="5-one-pathway-in-aging-research">5. One pathway in aging research</h3>
+<p><strong>Purpose.</strong> Separate the energy available to a cell from the regulation of growth. Watch for the step from measuring cell size to hypothesizing longer survival. <a href="#energy">Review ATP</a>.</p>
 <p><strong>Watch.</strong> Use just <strong>11:24–13:40</strong> of Michael Hall’s <a href="https://www.ibiology.org/cell-biology/target-rapamycin/">The Story of TOR</a>. A transcript is available. Open <a href="https://reactome.org/content/detail/R-HSA-9639288">amino acid regulation of mTORC1</a> in Reactome. For help, take only <em>What is Reactome?</em> and <em>Searching Reactome</em> from <a href="https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/">Reactome Quick Tour</a>.</p>
 <p><strong>Try it.</strong> Write down the input signal, what TOR regulates and the outcome shown in the lecture. Compare these with the abstract of a <a href="https://pubmed.ncbi.nlm.nih.gov/19587680/">mouse rapamycin study</a>. Which species appear in the three sources?</p>
 <details data-step="5"><summary>Check · What carries across sources?</summary>
@@ -133,39 +159,78 @@ Alternative explanations for the group difference —
 </details>
 
 <h3 id="6-when-detecting-exposure-fails-to-predict-benefit">6. When detecting exposure fails to predict benefit</h3>
+<p><strong>Purpose.</strong> Identify a population in which the signal changes meaning. Use it to set limits on model transfer. <a href="#hormones">Sex hormones</a> offer one possible hypothesis that still needs testing.</p>
 <p><strong>Read.</strong> Open just the abstract of <a href="https://pubmed.ncbi.nlm.nih.gov/36599349/">Hallmarks of Aging</a>. Locate deregulated nutrient sensing and disabled macroautophagy, a disruption of the cellular recycling process. Skip memorizing the entire list. An optional Russian introduction is <a href="https://postnauka.org/video/155226">What is aging?</a> by Vadim Gladyshev.</p>
 <p><strong>Try it.</strong> Find the transfer from males to females in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">Figure 3 and the accompanying text</a>. Compare <code>Cana</code> and <code>Rapa</code>. For each, record the metabolite prediction and the prior female survival results.</p>
 <details data-step="6"><summary>Check · In which direction did the model err?</summary>
 <p>The authors report that the male-trained metabolite model predicted benefit for Cana in females where earlier evidence did not show lifespan extension. For Rapa it missed a known benefit. This motivates testing dependence on sex and intervention. Two cases cannot establish error rates.</p>
 </details>
 
+<p><strong>Cana note · Test.</strong> Identify a group where prediction disagreed with observations. State a result that would make you stop using the model to prioritize candidates.</p>
 <h2 id="later">Next modules · One hour each</h2>
 
 <p>Spend 20 minutes on links and 40 applying them to a paper or graph. This is foundational preparation for the remaining tasks. Go deeper where uncertainty changes the design or interpretation.</p>
 <h3 id="7-negative-examples-and-tissues-4">7. Negative examples and tissues · <a href="https://github.com/Robopoopich/longevity/issues/4">#4</a></h3>
+<p><strong>Purpose.</strong> To estimate how often the model signals benefit where none was detected, first establish whether comparable examples exist.</p>
 <p>Review <a href="https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp">NIA ITP</a> and the abstract of a <a href="https://pubmed.ncbi.nlm.nih.gov/41843349/">study with no detected extension</a>. Compare species, strain, sex, starting age, specimen, timing, platform and outcome against FM. Record data availability for one candidate.</p>
 <details data-step="7"><summary>Check your understanding</summary>
 <p>Explain why liver samples cannot simply be labeled as negatives for a plasma model. If only survival results exist, the inputs are missing. A wide interval around zero remains inconclusive.</p>
 </details>
 
 <h3 id="8-from-biochemistry-to-a-causal-diagram-5-and-6">8. From biochemistry to a causal diagram · <a href="https://github.com/Robopoopich/longevity/issues/5">#5</a> and <a href="https://github.com/Robopoopich/longevity/issues/6">#6</a></h3>
+<p><strong>Purpose.</strong> Turn a high-ranking feature into a testable hypothesis. For a triglyceride, review <a href="#lipids">lipid functions</a> and propose two ways its level could change.</p>
 <p>Read the opening paragraphs on <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics">pharmacokinetics</a> and <a href="https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics">pharmacodynamics</a>. Draw “intervention → tissue concentration → target → response → outcome”. Add one adverse path bypassing the marker. Compare to the <a href="research.html#mechanisms">worked example</a>.</p>
 <details data-step="8"><summary>Check your understanding</summary>
 <p>Mark each arrow with an observation or hypothesis. Choose a measurement to distinguish competing diagrams. For additional features, review <a href="https://medlineplus.gov/triglycerides.html">triglycerides</a> and the first section of <a href="https://www.ebi.ac.uk/training/online/courses/proteomics-an-introduction/">proteomics</a>. A peptide fragment does not directly measure protein activity.</p>
 </details>
 
 <h3 id="9-surrogates-and-transfer-7-and-8">9. Surrogates and transfer · <a href="https://github.com/Robopoopich/longevity/issues/7">#7</a> and <a href="https://github.com/Robopoopich/longevity/issues/8">#8</a></h3>
+<p><strong>Purpose.</strong> Decide when an early measurement can predict a later outcome in a new trial. This is the key question if we want to shorten the wait for evidence.</p>
 <p>Read the <a href="https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development">FDA definition of surrogate endpoints</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/19826362/">abstract on validation across trials</a>. Find the coding of trial, treatment, early response and survival in the <a href="https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31">colorectal documentation</a>.</p>
 <details data-step="9"><summary>Check your understanding</summary>
 <p>Sketch a plot with one point per patient, then a plot with one point per trial showing treatment effects on two endpoints. Explain why the second requires holding out a whole trial. Specify when to abstain for a new mechanism of action.</p>
 </details>
 
 <h3 id="10-survival-harm-and-limits-9-and-10">10. Survival, harm and limits · <a href="https://github.com/Robopoopich/longevity/issues/9">#9</a> and <a href="https://github.com/Robopoopich/longevity/issues/10">#10</a></h3>
+<p><strong>Purpose.</strong> Identify harms the study could have missed. Turn that into a rule for withholding predictions and specify the follow-up needed to proceed.</p>
 <p>Read the introduction to <a href="https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html">survival model evaluation</a> and locate <code>adverseEventsModule</code> in the <a href="https://clinicaltrials.gov/data-api/about-api/study-data-structure">ClinicalTrials.gov data structure</a>. Record follow-up, denominator, events and losses for one study. Explain how to represent someone lost before an event.</p>
 <details data-step="10"><summary>Check your understanding</summary>
 <p>Distinguish no harm observed during follow-up, inadequate follow-up and unmeasured outcomes. Separate the observed signal, prediction for another group and claims the data cannot support in the final report.</p>
 </details>
 
+<h2 id="synthesis">Putting it together · Should we trust the Cana prediction?</h2>
+
+<p>Close the materials and spend five minutes explaining to a colleague why you would choose or reject a follow-up experiment. Compare the four lines in your notes with this example.</p>
+<ol>
+<li><strong>Mechanism.</strong> The kidneys return less glucose to the bloodstream. This accounts for one drug effect. Its contribution to lifespan extension remains hypothetical.</li>
+<li><strong>Observation.</strong> In the <a href="https://pubmed.ncbi.nlm.nih.gov/32990681/">survival study</a>, glucose measures improved in both sexes. The lab analyzes a separate set of plasma measurements. Glucose alone cannot reproduce a multifeature model.</li>
+<li><strong>Prediction.</strong> Holding out Cana in males gives a <a href="https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx">contrast to control</a> of about 11.91 percentage points against a 14% historical label. Both refer to groups. On <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/">transfer to females, Figure 3</a>, the metabolite model predicted benefit where the earlier lifespan study had not shown it.</li>
+<li><strong>Next test.</strong> Hold out an entire intervention, prespecify sex-specific analyses and compare predictions in matched examples with and without benefit. A model giving similarly positive scores in both categories cannot yet prioritize candidates reliably.</li>
+</ol>
+<p><strong>Return to the ten candidates.</strong> Five positive examples in males cannot tell us how many ineffective interventions will enter the top two. The next decision is to <a href="https://github.com/Robopoopich/longevity/issues/4">seek comparable negatives</a>. Repeat the four lines for Rapa and identify the direction of error in females.</p>
 <p><strong>What to skip.</strong> Python and familiar regression methods suffice for the first experiment. Revisit deep learning when you have a specific model to benchmark and sufficient independent data. Revisit differential equations when you need time dynamics. Even with a ready-made solver, check units, initial conditions and agreement with measurements.</p>
+<h2 id="dubynin">Selective review with Vyacheslav Dubynin</h2>
+
+<p>These optional Russian resources are from Moscow State University’s Teach-in course <em>100 Hours of School Biology</em>. The first digit refers to <a href="https://teach-in.ru/course/one-hundred-hours-of-school-biology">human anatomy and physiology</a> or <a href="https://teach-in.ru/course/one-hundred-hours-of-school-biology-general-biology">general biology</a>, the second to the lecture. Follow a link and seek to the time shown. Page numbers refer to the individual PDF files. Students prepared the notes. Check research claims against primary studies.</p>
+<p><strong>Cana refresher.</strong> For a 26-minute review, watch <a href="#plasma">blood composition</a>, <a href="#renal">reabsorption</a> and <a href="#receptors">receptor proteins</a>. Use the other segments only when needed. These are outside the core time estimates.</p>
+<p id="enzymes"><strong>How does an enzyme change reaction rate?</strong><br><a href="https://teach-in.ru/lecture/2022-01-24-Dubynin-1">2.4 · From gene to metabolite · 1</a> · 22:01–31:11 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-general-biology-MKv1-lecture4.pdf#page=7">Notes, p. 7</a></p>
+
+<p id="plasma"><strong>What can enter plasma from different tissues?</strong><br><a href="https://teach-in.ru/lecture/2021-06-09-Dubynin-2">1.4 · Blood composition · 2, B</a> · 08:38–18:30 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-M-lecture4.pdf#page=2">Notes, p. 2</a></p>
+
+<p id="gut"><strong>Where are products of digestion absorbed?</strong><br><a href="https://teach-in.ru/lecture/2021-06-18-Dubynin-1">1.9 · Small intestine and Aca · A</a> · 32:03–33:49 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-M-lecture9.pdf#page=9">Notes, p. 9</a></p>
+
+<p id="renal"><strong>How does glucose return from filtrate to blood?</strong><br><a href="https://teach-in.ru/lecture/2021-06-21-Dubynin-1">1.11 · Reabsorption and Cana · A, 6</a> · 38:20–47:53 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-M-lecture11.pdf#page=7">Notes, p. 7</a></p>
+
+<p id="insulin"><strong>How does the body respond to incoming glucose?</strong><br><a href="https://teach-in.ru/lecture/2021-06-25-Dubynin-2">1.14 · Pancreas · A, 4</a> · 31:08–58:31 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-M-lecture14.pdf#page=5">Notes, p. 5</a></p>
+
+<p id="receptors"><strong>How does a cell detect a signal?</strong><br><a href="https://teach-in.ru/lecture/2022-01-24-Dubynin-1">2.4 · Receptor proteins · 4</a> · 51:31–57:46 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-general-biology-MKv1-lecture4.pdf#page=16">Notes, p. 16</a></p>
+
+<p id="energy"><strong>Where does energy from nutrients go?</strong><br><a href="https://teach-in.ru/lecture/2022-05-26-Dubynin">2.10 · Energy metabolism and ATP · 5</a> · 01:22:12–01:26:35 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-general-biology-MKv1-lecture10.pdf#page=19">Notes, p. 19</a></p>
+
+<p id="lipids"><strong>Why store fat?</strong><br><a href="https://teach-in.ru/lecture/2022-01-17-Dubynin">2.3 · Lipids and energy storage · 8</a> · 39:04–46:47 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-general-biology-MKv1-lecture3.pdf#page=10">Notes, p. 10</a></p>
+
+<p id="hormones"><strong>How might sex hormones affect tissue responses?</strong><br><a href="https://teach-in.ru/lecture/2021-06-25-Dubynin-1">1.13 · Hormones as a hypothesis · 6</a> · 48:03–57:47 · <a href="https://teach-in.ru/lectures-conspects/one-hundred-hours-of-school-biology-M-lecture13.pdf#page=9">Notes, p. 9</a></p>
+
+<p><a href="#map">Course map</a> · <a href="#pilot">FM lab</a> · <a href="#ready">Readiness check</a></p>
 <p><a href="research.html">Research plan</a> · <a href="https://zenodo.org/records/17780311">Data source and license</a></p><script type="module" src="../assets/learn.js"></script><footer><a href="https://github.com/Robopoopich/longevity">Source on GitHub</a></footer></main></div>
 </body></html>
