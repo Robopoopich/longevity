@@ -31,6 +31,8 @@ The full `FM.csv` contains 278 rows, 1,057 columns and 275 distinct `Mouse` valu
 
 **When to stop.** Stop tuning if the result depends on a single group or disappears with different controls. If only survival outcomes are available for ineffective interventions, report the false benefit rate as unknown. Practice the method on trial data. Resume external biological validation once compatible measurements become available.
 
+<div id="mechanisms"></div>
+
 ## One marker, multiple mechanisms
 
 Suppose processes A and B both increase marker M. One improves organ function and the other accompanies damage. An intervention may also cause harm through a third pathway that leaves M unchanged. This schematic is a thought experiment.
@@ -93,6 +95,8 @@ A clinical example is [ILLUMINATE](https://pubmed.ncbi.nlm.nih.gov/17984165/). H
 The pilot assumes no commercial subscriptions. The main gap is comparable measurements across interventions with different outcomes. A commercial platform alone cannot fill that gap.
 
 <h2 id="study">What to learn along the way</h2>
+
+[Biology for analysts in six sessions](learn.html) · Start the pilot after 90 minutes, then explore mechanisms and aging.
 
 1. **Measurements and transfer.** Read [EMBL-EBI materials](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/other-metabolomics-materials/lc-gc-ms-data-acquisition-and-data-processing/) on mass spectrometry data processing and [scikit-learn on grouped splits](https://scikit-learn.org/stable/modules/cross_validation.html). List potential lab and computational sources of leakage in FM.
 2. **Post-treatment causal diagrams.** Use the [DAGitty manual](https://dagitty.net/manual-3.x.pdf) and [Reactome browser](https://reactome.org/documentation/userguide/pathway-browser). Draw two diagrams for one marker and check which adjustments each question permits.

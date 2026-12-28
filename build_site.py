@@ -267,16 +267,20 @@ def main():
         for article_name, title in [('review', review), ('research', label('План исследований', 'Research plan'))]:
             article = (ROOT / 'publications' / f'{article_name}.{language}.md').read_text(encoding='utf-8')
             render(f'{article_name}.html', title, md.reset().convert(article), kind='review')
+        lesson = (ROOT / 'publications' / f'learn.{language}.md').read_text(encoding='utf-8')
+        tracker = '<script type="module" src="' + ('../' if english else '') + 'assets/learn.js"></script>'
+        render('learn.html', label('Биология для аналитика', 'Biology for analysts'),
+               md.reset().convert(lesson) + tracker, kind='review')
         render('library.html', library, library_page(label, '../' if english else ''), kind='library')
 
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets/site.css').write_text(CSS, encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     if out != ROOT:
-        for name in ['assets/library.js', 'publications/catalog.json']:
+        for name in ['assets/library.js', 'assets/learn.js', 'publications/catalog.json']:
             (out / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / name, out / name)
-    print(f'Built {len(pages) + 4} pages per language at {out}')
+    print(f'Built {len(pages) + 5} pages per language at {out}')
 
 
 def library_page(label, prefix):
