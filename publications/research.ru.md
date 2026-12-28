@@ -98,7 +98,7 @@
 
 <h2 id="study">Что доучить по ходу работы</h2>
 
-[Биология для аналитика](learn.html) · Три часа подготовки к протоколу, затем [практикум AgingDrugOmics](learn.html#pilot) и [проверка готовности](learn.html#ready).
+[Биология для аналитика](learn.html) · 14 последовательных уроков. В каждом есть пример, задание и разбор ответа. Для самостоятельного анализа доступен [код и набор данных](learn.html#workbook).
 
 1. **Измерения и перенос.** [Материалы EMBL-EBI](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/other-metabolomics-materials/lc-gc-ms-data-acquisition-and-data-processing/) по обработке данных масс-спектрометрии и [групповые разбиения scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html). Результат — список возможных лабораторных и вычислительных источников утечки данных для FM.
 2. **Причинные схемы после вмешательства.** [Руководство DAGitty](https://dagitty.net/manual-3.x.pdf) и [браузер Reactome](https://reactome.org/documentation/userguide/pathway-browser). Нарисовать две схемы для одного маркера и проверить, какие поправки допустимы для каждого вопроса.

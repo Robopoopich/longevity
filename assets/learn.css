@@ -1,0 +1,96 @@
+/* Dedicated course layout. The text, solutions and navigation also work without scripts. */
+html {scroll-behavior:auto;scroll-padding-top:18px}
+.course {background:#0b0d11;color:#d4d8e1;line-height:1.62}
+.course header {padding:12px max(5%,24px);background:#101218}
+.course header .links {display:none}
+.course header .brand {font-size:18px}
+.course .single main {padding:0 32px 80px;max-width:1160px}
+.study {display:grid;grid-template-columns:244px minmax(0,720px);gap:clamp(38px,6vw,88px);align-items:start;justify-content:center}
+.reading {min-width:0}
+.directory {position:sticky;top:10px;padding:24px 12px 22px 0;max-height:calc(100vh - 16px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#383d4b transparent}
+.directory summary {display:none}
+.progress-label,.actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.progress-label {font-size:15px}
+#score {color:#b4bed0;font-size:13px;font-variant-numeric:tabular-nums}
+progress {display:block;appearance:none;width:100%;height:5px;border:0;background:#282c37;border-radius:4px;overflow:hidden;margin:10px 0 16px;accent-color:#6adbb3}
+progress::-webkit-progress-bar {background:#282c37}
+progress::-webkit-progress-value {background:#6adbb3}
+progress::-moz-progress-bar {background:#6adbb3}
+.phase,.lesson-tag,.task-label {font-weight:600;letter-spacing:.085em;text-transform:uppercase;font-size:11px}
+.phase {color:#939eb3;margin:17px 0 6px 9px}
+.outline-list a {display:flex;gap:10px;align-items:baseline;color:#bdc5d5;border-radius:7px;line-height:1.35;padding:7px 9px;font-size:13px}
+.outline-list a span {font:12px ui-monospace,monospace;color:#909bb1}
+.outline-list a:hover,.outline-list a[aria-current] {background:#23263a;color:#e4e6ff;text-decoration:none}
+.outline-list a[aria-current] span {color:#b1b8ff}
+.outline-list a.done:after {content:"✓";margin-left:auto;color:#6adbb3}
+.course-intro {padding:32px 0 20px;border-bottom:1px solid #2a2d37}
+.course h1 {font-size:clamp(28px,3vw,39px);line-height:1.16;font-weight:600;margin:0 0 12px}
+.course-intro p {font-size:16px;margin-bottom:8px;color:#c8d0df}
+.course p,.course li {color:#d2d7e1}
+.course p,.course ol,.course ul {margin:0 0 14px}
+.course details {font-size:15px;color:#bbc3d7}
+.course summary {line-height:1.45;color:#b5bcff;padding:9px 0;font-weight:500;cursor:pointer}
+.course summary:hover {color:#e2e4ff}
+.course .more {padding:12px 0 2px}
+.course .more p[id] {border-top:1px solid #303441;padding-top:12px}
+.course .more p:target {background:#1b2234}
+.course .roadmap {padding:0 8px 0 14px;border-left:2px solid #464d73}
+.course .roadmap[open] {margin-bottom:13px}
+#resume {font-size:15px;font-weight:600}
+.lesson {padding:34px 0 36px;border-bottom:1px solid #303441;position:relative}
+.anchor {position:absolute;top:0;left:0}
+.lesson:focus,#finish:focus {outline:0}
+.lesson-tag {color:#89dec1;letter-spacing:.07em;margin-bottom:8px}
+.lesson-tag span {padding:0 5px}
+.course h2 {margin:0 0 10px;line-height:1.22;font-size:clamp(23px,2.4vw,30px);letter-spacing:-.55px;font-weight:600}
+.course .aim {color:#b2bcd1;margin-bottom:18px}
+.course pre {border-color:#303441;background:#141720}
+.course pre code {background:none;padding:0;color:#dce1ff;font:13px/1.65 ui-monospace,monospace}
+.task {padding:20px 22px 10px;background:#141821;border:1px solid #343b50;border-radius:14px;margin:22px 0 14px}
+.task-label {color:#abb4ff;margin-bottom:7px}
+.task fieldset {border:0;padding:0;margin:0;min-width:0}
+.task legend {font-size:17px;line-height:1.45;font-weight:550;color:#f3f5ff;padding:0;margin-bottom:13px}
+.task label,.actions label {display:flex;align-items:baseline;gap:11px;cursor:pointer;font-size:15px;line-height:1.45;color:#e0e5f1}
+.task label {padding:11px 13px;border:1px solid #333a4e;border-radius:9px;background:#191e2a;margin:0 0 8px}
+.task label:hover {border-color:#8f9cde}
+.task label.good {background:#102e29;border-color:#50bb99}
+.task label.retry {background:#322621;border-color:#d6a86f}
+.course input {appearance:auto;display:inline-block;width:16px;height:16px;accent-color:#abaaff;padding:0;margin:0;flex:none;align-self:flex-start;position:relative;top:3px}
+.course input[type=checkbox] {accent-color:#6adbb3}
+.feedback {font-size:15px;line-height:1.5;color:#f0c083}
+.feedback:not(:empty) {padding:6px 0}
+.feedback.good {color:#89e5be}
+.solution p {margin:6px 0 12px}
+.solution p:first-of-type {color:#b4efdc}
+.actions {flex-wrap:wrap}
+.actions label {color:#bbc4d6;font-size:14px;padding:8px 0}
+.forward {display:inline-flex;gap:16px;align-items:center;background:#b1b9ff;color:#101325;border-radius:9px;padding:9px 18px;font-size:15px;font-weight:600}
+.forward:hover {color:#101325;background:#d2d6ff;text-decoration:none}
+.course :focus-visible {outline:2px solid #9db2ff;outline-offset:3px}
+#finish {padding-top:36px}
+.references {margin-top:24px}
+.references .supplement {border-top:1px solid #303441;padding:6px 0}
+@media (max-width:880px){
+ .study {display:block;max-width:690px;margin:auto}
+ .directory {position:relative;top:0;padding:12px 0 4px;max-height:none;overflow:visible}
+ .directory summary {display:list-item;padding:4px 0;font-size:14px}
+ .directory progress {margin:6px 0}
+ .outline-list a {padding:9px}
+ .course-intro {padding:16px 0 12px}
+ .lesson {padding:24px 0}
+ .course .single main {padding:0 18px 44px}
+ .task {padding:16px 13px 8px}
+ .course header {padding:10px 18px}
+ .actions {gap:6px}
+ .forward {padding:9px 14px;gap:8px}
+}
+@media print{
+ .directory,.actions,.course header,.feedback,footer {display:none}
+ .study {display:block}
+ .course,.course * {color:#111!important;background:white!important}
+ .course .task {break-inside:avoid}
+ .lesson {break-before:page}
+}
+.task label:has(input:checked) {outline:1px solid #838cba}
+.course .lesson:focus:not(:focus-visible){outline:none}
+.course .lesson:focus-visible {outline:none}

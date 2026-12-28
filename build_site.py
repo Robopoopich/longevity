@@ -13,6 +13,8 @@ from urllib.parse import quote
 
 import markdown
 
+from build_course import render_course
+
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'vault' / 'Longevity'
 REPOSITORY = 'https://github.com/Robopoopich/longevity'
@@ -214,12 +216,13 @@ def main():
             switch = f'<a class="switch" lang="{lang}" hreflang="{lang}" href="{alternate}">{label("English", "Русский")}</a>'
             if not footer:
                 footer = f'<a href="{REPOSITORY}">{label("Исходники на GitHub", "Source on GitHub")}</a>'
+            course_style = f'<link rel="stylesheet" href="{assets}/learn.css">' if kind == 'course' else ''
             page = f"""<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Longevity</title>
 <link rel="alternate" hreflang="{lang}" href="{alternate}">
-<link rel="stylesheet" href="{assets}/site.css">
+<link rel="stylesheet" href="{assets}/site.css">{course_style}
 </head><body class="{kind}">
 <header><a class="brand" href="{prefix}index.html">Longevity</a><div class="links">{links}</div>{switch}</header>
 <div class="{'shell' if sidebar else 'single'}">{sidebar}
@@ -268,16 +271,16 @@ def main():
             article = (ROOT / 'publications' / f'{article_name}.{language}.md').read_text(encoding='utf-8')
             render(f'{article_name}.html', title, md.reset().convert(article), kind='review')
         lesson = (ROOT / 'publications' / f'learn.{language}.md').read_text(encoding='utf-8')
-        tracker = '<script type="module" src="' + ('../' if english else '') + 'assets/learn.js"></script>'
+        tracker = '<script type="module" src="' + ('../' if english else '') + 'assets/learn.js?v=2"></script>'
         render('learn.html', label('Биология для аналитика', 'Biology for analysts'),
-               md.reset().convert(lesson) + tracker, kind='review')
+               render_course(lesson, english) + tracker, kind='course')
         render('library.html', library, library_page(label, '../' if english else ''), kind='library')
 
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets/site.css').write_text(CSS, encoding='utf-8')
     (out / '.nojekyll').write_text('', encoding='utf-8')
     if out != ROOT:
-        for name in ['assets/library.js', 'assets/learn.js', 'publications/catalog.json']:
+        for name in ['assets/library.js', 'assets/learn.js', 'assets/learn.css', 'publications/catalog.json']:
             (out / name).parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / name, out / name)
     print(f'Built {len(pages) + 5} pages per language at {out}')
