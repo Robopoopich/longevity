@@ -1,8 +1,64 @@
 # Biology for analysts · From plasma to prediction
 
-[Research plan](research.html) · [Course map](#map) · [Dubynin review](#dubynin) · [Reading the data](#files) · [Glossary](#terms) · [Lab](#pilot) · [Readiness check](#ready) · [Mechanisms](#next) · [Next modules](#later)
+[Research plan](research.html) · [Where the course leads](#roadmap) · [Course map](#map) · [Dubynin review](#dubynin) · [Reading the data](#files) · [Glossary](#terms) · [Lab](#pilot) · [Readiness check](#ready) · [Mechanisms](#next) · [Next modules](#later)
 
 **Why take this course?** An intervention is a change introduced in an experiment, such as a drug or diet. Suppose ten interventions are available but only two can enter a long follow-up study. Could early blood measurements help select the strongest candidates? Before trusting a model with that choice, test it where outcomes are known. In [AgingDrugOmics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) we work with mice and group outcomes from earlier studies.
+
+<h2 id="roadmap">Where the course leads · From biochemistry to populations</h2>
+
+**The long-term goal** is to predict how an intervention affects different organs, who might benefit and who might experience harm. Start by checking published results. Then reproduce a mathematical model of human physiology and test its predictions in virtual groups and against human studies.
+
+**Year one · What can we trust?**
+
+Expand each stage to see the question, its purpose and the test.
+
+<details class="roadmap" open>
+<summary><strong>1. Biochemistry and lab tests · What changed in the body?</strong></summary>
+<p>Trace the journey from blood sample to data table. A substance may rise because production increased or elimination slowed. Check for changes in instrument response as well.</p>
+<p><strong>Deliverable.</strong> For each selected measurement, record what was measured, in whom, when and what extra test would distinguish the explanations. Start with published data. <a href="#start">Sessions 1–3</a> · <a href="https://github.com/Robopoopich/longevity/issues/1">Issue #1</a></p>
+</details>
+
+<details class="roadmap">
+<summary><strong>2. Reproducing a model · Can we predict an unseen intervention?</strong></summary>
+<p>Reproduce the published mouse analysis. In an independent test, withhold one intervention entirely and check how accurately the model predicts the change in group median lifespan. Repeat for all five interventions.</p>
+<p><strong>Deliverable.</strong> Compare five predictions against results from prior studies and a simple average prediction. If the more complex model makes larger errors, investigate before extending it. <a href="#pilot">Lab</a> · <a href="https://github.com/Robopoopich/longevity/issues/2">Issues #2</a> and <a href="https://github.com/Robopoopich/longevity/issues/3">#3</a></p>
+</details>
+
+<details class="roadmap">
+<summary><strong>3. Benefit and harm · When does a blood signal mislead?</strong></summary>
+<p>Seek comparable interventions that changed blood measurements without producing the expected benefit. Check transfer across sexes and mechanisms. Practice testing whether early responses predict later outcomes across clinical trials.</p>
+<p><strong>Deliverable.</strong> State when the model can prioritize candidates and when the evidence is insufficient. Without comparable negative examples, the frequency of false predictions of benefit remains unknown. <a href="#later">Sessions 7–10</a> · <a href="research.html#plan">Issues #4–10</a></p>
+</details>
+
+**After the pilot · Separate research projects**
+
+These directions extend beyond the [one-year plan](research.html#plan). Each requires its own data and validation. Reproducing an existing physiological model can proceed regardless of whether the blood-based forecast proves useful.
+
+<details class="roadmap">
+<summary><strong>4. Mathematical physiology · How do organs work together?</strong></summary>
+<p>Start with an <a href="https://github.com/Open-Systems-Pharmacology/Glucose-Insulin-Model">open model of glucose regulation</a>. It describes how two hormones, insulin and glucagon, help regulate blood glucose. Reproduce published glucose and insulin curves after oral glucose intake. Compare peak height, time to peak and rate of return to baseline.</p>
+<p><strong>Why.</strong> The same reading at two hours can hide very different responses in the first hour. Test whether the model predicts an entire curve in a different experiment without refitting.</p>
+</details>
+
+<details class="roadmap">
+<summary><strong>5. From one system to the whole body · What else might a drug affect?</strong></summary>
+<p>Trace a compound from absorption through elimination. Connect a model of drug distribution across organs to its effects in tissues. For the kidney example, test whether the same model can explain drug concentrations in blood, blood glucose and urinary glucose loss together.</p>
+<p><strong>Limit.</strong> Each new system requires independent measurements. Accurate whole-body glucose regulation alone cannot predict aging of the heart or brain, or lifespan. Such forecasts require models of long-term change and validation against years of observation.</p>
+</details>
+
+<details class="roadmap">
+<summary><strong>6. Virtual populations · Who might differ from the average?</strong></summary>
+<p>Build a <a href="https://docs.open-systems-pharmacology.org/v12/working-with-pk-sim/pk-sim-documentation/pk-sim-creating-populations">virtual population</a> by varying age, weight and other characteristics across instances of the model. Account for relationships between those characteristics in the real population. Simulate scenarios with and without intervention for each instance.</p>
+<p><strong>Deliverable.</strong> Examine the distribution of responses and flag groups where predicted benefit disappears or risk rises. List effects outside the model. More virtual participants cannot reveal a mechanism of harm that the model omits.</p>
+</details>
+
+<details class="roadmap">
+<summary><strong>7. Human evidence · Do predictions match observed outcomes?</strong></summary>
+<p>Freeze predictions before comparison with independent data. In randomized trials, compare the predicted treatment–control difference with the observed one. Use long-term observational data to check transfer to other groups and seek signals of rare or delayed harm, accounting for differences between people receiving different treatments.</p>
+<p><strong>Example.</strong> The <a href="https://pubmed.ncbi.nlm.nih.gov/28605608/">CANVAS program</a> studied canagliflozin in people with type 2 diabetes and high cardiovascular risk. Comparison requires predictions of specific events in a similar population over comparable follow-up. A glucose curve alone cannot provide these. Turn any remaining critical uncertainty into a question for a future clinical study.</p>
+</details>
+
+**Start today.** Take one measurement from the dataset, explain its biological meaning and check what it can predict. Return to this question at each new level.
 
 <h2 id="map">The big picture · From a drug effect to a decision</h2>
 

@@ -1,6 +1,6 @@
 // Reading and self-checks work without JavaScript or browser storage.
 const russian = document.documentElement.lang === "ru";
-const lessons = document.querySelectorAll("main details");
+const lessons = document.querySelectorAll("main details[data-step]");
 const progress = document.createElement("p");
 progress.setAttribute("role", "status");
 document.getElementById("start").before(progress);

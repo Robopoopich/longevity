@@ -108,3 +108,5 @@ The pilot assumes no commercial subscriptions. The main gap is comparable measur
 ## Outside the first year
 
 [NHANES linked mortality data](https://www.cdc.gov/nchs/linked-data/mortality-files/) and [Delphi-2M](https://pubmed.ncbi.nlm.nih.gov/40963019/) are starting points for a separate risk and disease trajectory project. Personal drug effect predictions, a whole-body model and a general molecular data platform would each require a separate project. This year’s deliverable is a reproducible test of one question, including negative results and criteria for declining to predict. This research plan cannot guide treatment selection.
+
+[From biochemistry to whole-body models and population studies](learn.html#roadmap) · How the first year connects to the long-term goal.
