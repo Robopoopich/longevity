@@ -1,6 +1,16 @@
 # Biology for analysts
 
-Can a blood test help prioritize a drug for a long study? Work through a mouse study, one question at a time. Choose an answer, read the explanation and continue. Everything you need is on this page.
+In four sessions we will follow glucose from blood into a cell, examine a drug’s effect and build a metabolic model. All 14 illustrated lessons and exercises are on this page.
+
+<!-- warmup -->
+
+**Two mice show the same fall in blood glucose after a meal. Did the drug work in the same way?**
+
+Suppose one mouse took up more glucose into muscle and the other lost more glucose in urine. Which additional measurement could distinguish the two paths?
+
+<!-- explanation -->
+
+Compare the amount of glucose excreted in urine over the same interval. Higher losses support the second explanation. If losses did not rise, the muscle hypothesis still needs a separate test. Lesson one covers entry into muscle cells and lesson eight shows how kidneys return glucose to blood.
 
 <!-- section -->
 
@@ -401,11 +411,11 @@ Example conclusion. Measure urinary glucose loss. The 11.91 contrast was predict
 
 <!-- section -->
 
-The 14 exercises above are self-contained. For additional practice with full data, download the Jupyter notebook (.ipynb) and run its five code cells in order with Python 3.10 or later. It reads three public files online and checks the published numbers without fitting the model.
+The 14 core lessons require no code. For additional practice with full data, download the Jupyter notebook (.ipynb) and run its five code cells in order with Python 3.10 or later. It reads three public files online and checks the published numbers without fitting the model.
 
 [Open the workbook](https://github.com/Robopoopich/longevity/blob/main/publications/fm_workbook.ipynb) · [Download .ipynb](https://raw.githubusercontent.com/Robopoopich/longevity/main/publications/fm_workbook.ipynb) · [Data source and license](https://zenodo.org/records/17780311)
 
-**Reproduce the alanine result in the real file.** Save [FM.csv from Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) next to your script. The difference in median log₂ signals is about 0.029 and the ratio is 1.021. These are groups, while lesson 3 uses two illustrative rows.
+**Reproduce the alanine result in the real file.** Save [FM.csv from Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) next to your script. The difference in median log₂ signals is about 0.029 and the ratio is 1.021. These are groups, while optional exercise 3 uses two illustrative rows.
 
 ```python
 from csv import DictReader
@@ -475,18 +485,18 @@ These optional Russian resources are from Moscow State University’s Teach-in c
 
 <!-- section -->
 
-**Lessons 1–4 · Measuring signals**
+**Optional exercises 1–4 · Measuring signals**
 
 [What is a cell?](https://www.yourgenome.org/theme/what-is-a-cell/) · [From DNA to protein](https://www.yourgenome.org/theme/from-dna-to-protein/) · [proteins](https://postnauka.org/animate/79372) · [feedback regulation](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance) · [CSV](https://www.rfc-editor.org/rfc/rfc4180) · [EMBL-EBI metabolomics course](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/) · [Metabolic reactions](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/the-metabolome-and-metabolic-reactions/) · [Design experiment](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/design-experiment/) · [Mass spectrometry](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/mass-spectrometry/) · [Data processing](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/data-processing/) · [UM-HET3 mice](https://www.informatics.jax.org/strain/MGI%3A6314390) · [Metabolomics Standards Initiative (MSI) levels](https://pmc.ncbi.nlm.nih.gov/articles/PMC4349186/) · [measurement quality](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/) · [SERRF abstract](https://pubmed.ncbi.nlm.nih.gov/30758187/)
 
-**Lessons 5–7 · Paper, code and results**
+**Optional exercises 5–7 · Paper, code and results**
 
 [AgingDrugOmics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) · [lines 18–26 of the original code](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26) · [Step2](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153) · [Step4](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105) · [results](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx) · [Step2 workbook](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/XGBoost_Analysis_10k_20i_details_fig1_Control_Results.xlsx) · [saved Step4 notebook](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOO.ipynb) · [the function](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L165) · [package versions](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Package_Info/pythonStep4_environment.txt) · [Leave One Group Out](https://scikit-learn.org/stable/modules/cross_validation.html#leave-one-group-out) · [feature selection](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L68-L104)
 
-**Lessons 8–10 · Mechanisms**
+**Optional exercises 8–10 · Mechanisms**
 
 [mouse study](https://pubmed.ncbi.nlm.nih.gov/32990681/) · [Acarbose](https://pubmed.ncbi.nlm.nih.gov/30688027/) · [Canagliflozin](https://pubmed.ncbi.nlm.nih.gov/32990681/) · [Rapamycin](https://www.ibiology.org/cell-biology/target-rapamycin/) · [17α-estradiol](https://pubmed.ncbi.nlm.nih.gov/33788371/) · [intracellular signaling on PostNauka](https://postnauka.org/video/37117) · [Intro to Cell Signaling](https://www.youtube.com/watch?v=-dbRterutHY) · [The Story of TOR](https://www.ibiology.org/cell-biology/target-rapamycin/) · [amino acid regulation of mTORC1](https://reactome.org/content/detail/R-HSA-9639288) · [Reactome Quick Tour](https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/) · [mouse rapamycin study](https://pubmed.ncbi.nlm.nih.gov/19587680/) · [What is aging?](https://postnauka.org/video/155226) · [Hallmarks of Aging](https://pubmed.ncbi.nlm.nih.gov/36599349/) · [Figure 3 and the accompanying text](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/)
 
-**Lessons 11–14 · Trials and safety**
+**Optional exercises 11–14 · Trials and safety**
 
 [NIA ITP](https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp) · [study with no detected extension](https://pubmed.ncbi.nlm.nih.gov/41843349/) · [pharmacokinetics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacokinetics/overview-of-pharmacokinetics) · [pharmacodynamics](https://www.msdmanuals.com/professional/clinical-pharmacology/pharmacodynamics/overview-of-pharmacodynamics) · [FDA definition of surrogate endpoints](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development) · [abstract on validation across trials](https://pubmed.ncbi.nlm.nih.gov/19826362/) · [colorectal documentation](https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31) · [survival model evaluation](https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html) · [ClinicalTrials.gov data structure](https://clinicaltrials.gov/data-api/about-api/study-data-structure)

@@ -1,7 +1,8 @@
-// Lessons are always on the page. Extra reading and quiz feedback never gate progress.
+// Only core lessons count towards progress. Review tasks keep their original keys.
 const ru = document.documentElement.lang === 'ru';
 const tr = (r, e) => ru ? r : e;
-const lessons = [...document.querySelectorAll('.lesson[data-step]')];
+const tasks = [...document.querySelectorAll('.lesson[data-step]')];
+const lessons = tasks.filter(s => !s.classList.contains('revision'));
 const links = [...document.querySelectorAll('.outline-list [data-index]')];
 const outline = document.getElementById('outline');
 const small = matchMedia('(max-width:880px)');
@@ -21,14 +22,14 @@ function refresh() {
   score.textContent = tr(count+' из '+checks.length, count+' of '+checks.length);
   const next = checks.findIndex(c => !c.checked);
   resume.hidden = count === 0 || next === 0;
-  resume.href = next < 0 ? '#finish' : '#lesson-'+(next+1);
+  resume.href = next < 0 ? '#finish' : '#'+lessons[next].id;
   resume.textContent = next < 0 ? tr('К итогам курса','Course summary') : tr('Продолжить с урока ','Continue with lesson ')+(next+1)+' →';
   checks.forEach((c,i) => links[i].classList.toggle('done', c.checked));
 }
-lessons.forEach((section,i) => {
+tasks.forEach(section => {
   const key = section.dataset.step;
   const storeKey = 'longevity.biology.v1.' + (/^\d+$/.test(key) ? Number(key)-1 : key);
-  const check = checks[i];
+  const check = section.querySelector('.complete input');
   try { check.checked = localStorage.getItem(storeKey) === '1'; } catch {}
   check.addEventListener('change', () => {
     try { localStorage.setItem(storeKey, check.checked ? '1' : '0'); } catch {}
@@ -70,10 +71,10 @@ function reveal() {
 }
 window.addEventListener('hashchange', reveal);
 if (location.hash) requestAnimationFrame(reveal);
-let active = -1;
+let active = -2;
 function highlight() {
   const y = Math.min(200,window.innerHeight/3);
-  let current = 0;
+  let current = -1;
   for (let i=0;i<lessons.length;i++) {
     if (lessons[i].getBoundingClientRect().top <= y) current = i;
   }
@@ -83,7 +84,10 @@ function highlight() {
     if (i===active) link.setAttribute('aria-current','step');
     else link.removeAttribute('aria-current');
   });
-  if (!small.matches) {
+  const intro = document.querySelector('.outline-list a[href="#lesson-1"]');
+  if (active < 0) intro.setAttribute('aria-current', 'step');
+  else intro.removeAttribute('aria-current');
+  if (!small.matches && active >= 0) {
     const panel = document.querySelector('.directory');
     const line = links[active].getBoundingClientRect();
     const box = panel.getBoundingClientRect();
@@ -95,5 +99,61 @@ window.addEventListener('scroll', highlight, {passive:true});
 highlight();
 const language = document.querySelector('a.switch');
 if (language) language.addEventListener('click', () => {
-  language.hash = window.scrollY < 120 ? '' : 'lesson-'+(active+1);
+  const visible = tasks.find(section => {
+    const bounds = section.getBoundingClientRect();
+    return bounds.height && bounds.top <= 200 && bounds.bottom > 200;
+  });
+  language.hash = visible ? visible.id : (active < 0 ? 'lesson-1' : 'finish');
+});
+
+// The static SVGs and worked numerical examples remain readable without JavaScript.
+document.querySelectorAll('.bio .sliders').forEach(panel => {
+  const fig = panel.closest('figure');
+  const inputs = [...panel.querySelectorAll('input')];
+  const output = panel.querySelector('output');
+  const fmt = n => n.toLocaleString(ru ? 'ru-RU' : 'en-US', {maximumFractionDigits:2});
+  function curve(index, end, max, fn) {
+    const points = Array.from({length:121}, (_,i) =>
+      (46+352*i/120).toFixed(2)+' '+(204-160*fn(end*i/120)/max).toFixed(2));
+    fig.querySelector('[data-line="'+index+'"]').setAttribute('d','M'+points.join(' L'));
+  }
+  function draw() {
+    const [a,b] = inputs.map(el => {
+      el.nextElementSibling.textContent = fmt(el.valueAsNumber);
+      return el.valueAsNumber;
+    });
+    switch (fig.dataset.plot) {
+      case '16': {
+        const rate = x => b*x/(2+x);
+        curve(0,12,16,rate);
+        const point = fig.querySelector('circle');
+        point.setAttribute('cx',46+352*a/12);
+        point.setAttribute('cy',204-10*rate(a));
+        fig.querySelector('[data-limit]').setAttribute('d','M46 '+(204-10*b)+'H398');
+        output.textContent = 'v = '+fmt(rate(a));
+        break;
+      }
+      case '22': {
+        const second = Math.min(100-a,b);
+        const net = a+second;
+        output.textContent = tr('Вернулось ','Returned ')+a+' + '+second+' = '+net+tr(' · В моче ',' · Urine ')+(100-net);
+        break;
+      }
+      case '24':
+        curve(0,12,100,t => 100*2**(-t/a));
+        curve(1,12,100,t => 100/(1+2**(t/a)/4));
+        output.textContent = tr('50% ответа через ','50% response after ')+fmt(2*a)+tr(' ч',' h');
+        break;
+      case '27': {
+        const balance = t => b === 0 ? -a*t : a*Math.expm1(-b*t)/b;
+        curve(0,6,48,t => 48-a*t);
+        curve(1,6,48,t => 48+balance(t));
+        output.textContent = tr('Через 6 ч · ','After 6 h · ')+fmt(balance(6));
+        break;
+      }
+    }
+  }
+  panel.addEventListener('input',draw);
+  draw();
+  panel.hidden = false;
 });

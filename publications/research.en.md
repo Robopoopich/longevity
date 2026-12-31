@@ -98,7 +98,7 @@ The pilot assumes no commercial subscriptions. The main gap is comparable measur
 
 <h2 id="study">What to learn along the way</h2>
 
-[Biology for analysts](learn.html) · 14 lessons in order, each with a worked example, an exercise and an explanation. Optional [code and data](learn.html#workbook) are available for independent practice.
+[Biology for analysts](learn.html) · a short introduction and 14 [illustrated lessons](learn.html#lesson-15), each with a worked example, an exercise and an explanation. Optional [code and data](learn.html#workbook) are available for independent practice.
 
 1. **Measurements and transfer.** Read [EMBL-EBI materials](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/other-metabolomics-materials/lc-gc-ms-data-acquisition-and-data-processing/) on mass spectrometry data processing and [scikit-learn on grouped splits](https://scikit-learn.org/stable/modules/cross_validation.html). List potential lab and computational sources of leakage in FM.
 2. **Post-treatment causal diagrams.** Use the [DAGitty manual](https://dagitty.net/manual-3.x.pdf) and [Reactome browser](https://reactome.org/documentation/userguide/pathway-browser). Draw two diagrams for one marker and check which adjustments each question permits.

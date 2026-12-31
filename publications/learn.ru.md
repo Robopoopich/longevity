@@ -1,6 +1,16 @@
 # Биология для аналитика
 
-Можно ли по анализу крови мыши предсказать, продлит ли препарат жизнь? В каждом из 14 уроков есть пример и одно задание. Выберите ответ, прочитайте разбор и переходите дальше. Открывать другие страницы не нужно.
+В четырёх занятиях проследим путь глюкозы от крови до клетки, разберём действие препарата и построим модель обмена. Все 14 уроков со схемами и заданиями собраны здесь.
+
+<!-- warmup -->
+
+**У двух мышей после еды одинаково снизилась глюкоза в крови. Значит ли это, что препарат подействовал одинаково?**
+
+Представьте, что у первой мыши больше глюкозы забрали мышцы, а у второй больше ушло с мочой. Какое дополнительное измерение поможет различить эти два пути?
+
+<!-- explanation -->
+
+Сравните, сколько глюкозы вышло с мочой за одно и то же время. Рост потерь поддержит второе объяснение. Если потери не выросли, роль мышц всё ещё нужно проверить отдельно. В первом уроке разберём, как глюкоза входит в мышечную клетку, а в восьмом — как её возвращают в кровь почки.
 
 <!-- section -->
 
@@ -403,11 +413,11 @@ demo2,M_Rapa,23.23
 
 <!-- section -->
 
-Все 14 заданий решаются выше. Для отдельной практики с полными данными скачайте интерактивную тетрадь Jupyter (файл .ipynb) и выполните пять ячеек по порядку в Python 3.10 или новее. Тетрадь загружает три открытых файла через интернет. Она проверяет исходные данные и расчёты из статьи без обучения модели.
+Для 14 основных уроков код не нужен. Для отдельной практики с полными данными скачайте интерактивную тетрадь Jupyter (файл .ipynb) и выполните пять ячеек по порядку в Python 3.10 или новее. Тетрадь загружает три открытых файла через интернет. Она проверяет исходные данные и расчёты из статьи без обучения модели.
 
 [Открыть учебный ноутбук](https://github.com/Robopoopich/longevity/blob/main/publications/fm_workbook.ipynb) · [Скачать файл .ipynb](https://raw.githubusercontent.com/Robopoopich/longevity/main/publications/fm_workbook.ipynb) · [Источник данных и лицензия](https://zenodo.org/records/17780311)
 
-**Как повторить расчёт по аланину из настоящего файла.** Сохраните [FM.csv из Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) рядом со скриптом. Разница медиан на шкале log₂ равна примерно 0,029, отношение сигналов — 1,021. Здесь сравниваем группы, в уроке 3 были две учебные строки.
+**Как повторить расчёт по аланину из настоящего файла.** Сохраните [FM.csv из Zenodo](https://zenodo.org/records/17780311/files/FM.csv?download=1) рядом со скриптом. Разница медиан на шкале log₂ равна примерно 0,029, отношение сигналов — 1,021. Здесь сравниваем группы, в дополнительном задании 3 были две учебные строки.
 
 ```python
 from csv import DictReader
@@ -477,18 +487,18 @@ print(len(ctrl), len(rapa), round(delta, 3), round(2**delta, 3))
 
 <!-- section -->
 
-**Уроки 1–4 · Как устроены измерения**
+**Дополнительные задания 1–4 · Как устроены измерения**
 
 [«Как устроена клетка?»](https://postnauka.org/animate/88765) · [From DNA to protein](https://www.yourgenome.org/theme/from-dna-to-protein/) · [«Белки»](https://postnauka.org/animate/79372) · [регуляция уровня глюкозы](https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance) · [CSV](https://www.rfc-editor.org/rfc/rfc4180) · [Курс EMBL-EBI по метаболомике](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/) · [Metabolic reactions](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/the-metabolome-and-metabolic-reactions/) · [Design experiment](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/design-experiment/) · [Mass spectrometry](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/mass-spectrometry/) · [Data processing](https://www.ebi.ac.uk/training/online/courses/metabolomics-introduction/designing-a-metabolomics-study/data-processing/) · [UM-HET3](https://www.informatics.jax.org/strain/MGI%3A6314390) · [Уровни уверенности MSI](https://pmc.ncbi.nlm.nih.gov/articles/PMC4349186/) · [качество измерений](https://www.ebi.ac.uk/training/materials/metabolomics-analysis-materials/introduction-to-lc-ms-platforms-data-types-and-quality-assessment-of-data/) · [SERRF](https://pubmed.ncbi.nlm.nih.gov/30758187/)
 
-**Уроки 5–7 · Статья, код и результаты**
+**Дополнительные задания 5–7 · Статья, код и результаты**
 
 [исследовании AgingDrugOmics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/) · [строки 18–26 кода авторов](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L18-L26) · [Step2](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/GenerateControlFuncs.py#L125-L153) · [Step4](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L105) · [результаты](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/Combined_Results_LOO_analysis.xlsx) · [Таблица Step2](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step2_GeneratePythonControlData/XGBoost_Analysis_10k_20i_details_fig1_Control_Results.xlsx) · [Тетрадь Step4](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOO.ipynb) · [функции](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L74-L165) · [версии пакетов](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Package_Info/pythonStep4_environment.txt) · [Leave One Group Out](https://scikit-learn.org/stable/modules/cross_validation.html#leave-one-group-out) · [Выбор признаков](https://github.com/BrettonB/AgingDrugOmics/blob/b4ee05490444501fdd2b157f81a0781f07fd52f0/Step4_GenerateLOOResults/GenerateLOOFuncs.py#L68-L104)
 
-**Уроки 8–10 · Биологические механизмы**
+**Дополнительные задания 8–10 · Биологические механизмы**
 
 [эксперименте на мышах](https://pubmed.ncbi.nlm.nih.gov/32990681/) · [Акарбоза](https://pubmed.ncbi.nlm.nih.gov/30688027/) · [Канаглифлозин](https://pubmed.ncbi.nlm.nih.gov/32990681/) · [Рапамицин](https://www.ibiology.org/cell-biology/target-rapamycin/) · [17α-эстрадиол](https://pubmed.ncbi.nlm.nih.gov/33788371/) · [«Передача внутриклеточных сигналов»](https://postnauka.org/video/37117) · [Intro to Cell Signaling](https://www.youtube.com/watch?v=-dbRterutHY) · [The Story of TOR](https://www.ibiology.org/cell-biology/target-rapamycin/) · [Регуляция mTORC1 аминокислотами](https://reactome.org/content/detail/R-HSA-9639288) · [Reactome Quick Tour](https://www.ebi.ac.uk/training/online/courses/reactome-quick-tour/) · [Исследование рапамицина на мышах](https://pubmed.ncbi.nlm.nih.gov/19587680/) · [«Что такое старение»](https://postnauka.org/video/155226) · [Hallmarks of Aging](https://pubmed.ncbi.nlm.nih.gov/36599349/) · [рисунке 3 и его описании](https://pmc.ncbi.nlm.nih.gov/articles/PMC13601439/)
 
-**Уроки 11–14 · Испытания и безопасность**
+**Дополнительные задания 11–14 · Испытания и безопасность**
 
 [Программа проверки вмешательств на мышах (NIA ITP)](https://www.jax.org/research-and-faculty/research-centers/aging-center/research/itp) · [Исследование без обнаруженного продления жизни](https://pubmed.ncbi.nlm.nih.gov/41843349/) · [Фармакокинетика](https://www.msdmanuals.com/ru-ru/professional/%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%BA%D0%B8%D0%BD%D0%B5%D1%82%D0%B8%D0%BA%D0%B0/%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%BA%D0%B8%D0%BD%D0%B5%D1%82%D0%B8%D0%BA%D0%B8-overview-of-pharmacokinetics) · [Фармакодинамика](https://www.msdmanuals.com/ru-ru/professional/%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F-%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F/%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0/%D0%BE%D0%B1%D0%B7%D0%BE%D1%80-%D1%84%D0%B0%D1%80%D0%BC%D0%B0%D0%BA%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B8-overview-of-pharmacodynamics) · [Материалы FDA](https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development) · [Проверка между испытаниями](https://pubmed.ncbi.nlm.nih.gov/19826362/) · [colorectal](https://cran.r-project.org/web/packages/Surrogate/Surrogate.pdf#page=31) · [Оценка моделей выживаемости](https://scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html) · [Структура ClinicalTrials.gov](https://clinicaltrials.gov/data-api/about-api/study-data-structure)

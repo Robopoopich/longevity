@@ -216,7 +216,7 @@ def main():
             switch = f'<a class="switch" lang="{lang}" hreflang="{lang}" href="{alternate}">{label("English", "Русский")}</a>'
             if not footer:
                 footer = f'<a href="{REPOSITORY}">{label("Исходники на GitHub", "Source on GitHub")}</a>'
-            course_style = f'<link rel="stylesheet" href="{assets}/learn.css">' if kind == 'course' else ''
+            course_style = f'<link rel="stylesheet" href="{assets}/learn.css?v=4">' if kind == 'course' else ''
             page = f"""<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -271,9 +271,9 @@ def main():
             article = (ROOT / 'publications' / f'{article_name}.{language}.md').read_text(encoding='utf-8')
             render(f'{article_name}.html', title, md.reset().convert(article), kind='review')
         lesson = (ROOT / 'publications' / f'learn.{language}.md').read_text(encoding='utf-8')
-        tracker = '<script type="module" src="' + ('../' if english else '') + 'assets/learn.js?v=2"></script>'
+        tracker = '<script type="module" src="' + ('../' if english else '') + 'assets/learn.js?v=4"></script>'
         render('learn.html', label('Биология для аналитика', 'Biology for analysts'),
-               render_course(lesson, english) + tracker, kind='course')
+               render_course(lesson, english, (ROOT / 'publications' / f'mechanisms.{language}.md').read_text(encoding='utf-8')) + tracker, kind='course')
         render('library.html', library, library_page(label, '../' if english else ''), kind='library')
 
     (out / 'assets').mkdir(exist_ok=True)

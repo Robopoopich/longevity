@@ -94,3 +94,37 @@ progress::-moz-progress-bar {background:#6adbb3}
 .task label:has(input:checked) {outline:1px solid #838cba}
 .course .lesson:focus:not(:focus-visible){outline:none}
 .course .lesson:focus-visible {outline:none}
+
+.skip-intro {display:block;width:fit-content;margin:10px 0;font-weight:600}
+#resume:not([hidden]) + .skip-intro {display:none}
+.lesson>.supplement {margin:0 0 12px}
+.lesson>.supplement .more {padding:2px 0;line-height:1.9}
+.lesson>.supplement .more p {margin:0 0 6px}
+.bio {margin:22px 0;background:#111a29;border:1px solid #2c3c54;border-radius:16px;overflow:hidden}
+.bio svg {display:block;margin:10px auto 4px;width:100%;max-width:530px;font-family:system-ui,sans-serif}
+.bio figcaption {color:#bacbdd;line-height:1.52;font-size:14px;padding:13px 18px 16px;border-top:1px solid #2c3c54}
+.bio .sliders {padding:10px 18px 14px;max-width:550px;margin:auto}
+.bio .sliders label {display:grid;grid-template-columns:104px minmax(0,1fr) 42px;gap:12px;align-items:center;font-size:14px;color:#c6d3e6;min-height:36px}
+.bio .sliders span {text-align:right;font-variant-numeric:tabular-nums}
+.course .bio input[type=range] {width:100%;padding:0;cursor:pointer;accent-color:#68e2ba;align-self:center;top:0;height:24px}
+.bio output {display:block;margin:7px 0 0;color:#83ebc7;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:480px) {
+ .bio .sliders label {grid-template-columns:88px minmax(0,1fr) 42px;gap:6px}
+ .bio .sliders,.bio figcaption {padding:10px 12px}
+ .bio {margin:18px -5px}
+}
+@media print {
+ .bio {break-inside:avoid}
+ .bio svg {background:#111a29!important;print-color-adjust:exact}
+ .sliders {display:none}
+}
+
+.practice {margin:24px 0 12px;padding:4px 0 0 18px;border-left:3px solid #68e2ba}
+.course .practice h3 {margin:0 0 8px;color:#88e2c6;font-weight:600;font-size:18px}
+.practice p {margin-bottom:5px}
+
+.warmup {padding:24px 0}
+.warmup .forward {margin-top:12px}
+.warmup .more {padding-top:2px}
+#review-tasks > .revision {border-left:2px solid #394963;padding:18px 0 18px 16px}
+#review-tasks > .revision h2 {font-size:21px}
